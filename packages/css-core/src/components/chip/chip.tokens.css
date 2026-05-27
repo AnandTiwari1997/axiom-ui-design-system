@@ -1,0 +1,50 @@
+/* =========================
+   COMPONENT: Chip Tokens
+   ROLE: Component-local Abstractions.
+   Prefix: .ax-chip
+   -------------------------
+   Rule: Tiered Shadow Variable Pattern (Rule 12).
+   ========================= */
+
+.ax-chip {
+  /* --- Tier 1: Modifiable Internal Variables (LHS) --- */
+  --ax-private-chip-accent: var(--color-primary);
+  --ax-private-chip-on-accent: var(--color-on-primary);
+  --ax-private-chip-accent-container: color-mix(in srgb, var(--ax-private-chip-accent), var(--color-transparent) 90%);
+  --ax-private-chip-accent-border: color-mix(in srgb, var(--ax-private-chip-accent), var(--color-transparent) 80%);
+  --ax-private-chip-bg: var(--ax-chip-accent-container);
+  --ax-private-chip-color: var(--ax-chip-accent);
+  --ax-private-chip-border-color: var(--ax-chip-accent-border);
+  --ax-private-chip-radius: var(--radius-full);
+  --ax-private-chip-font-size: var(--comp-font-size-sm);
+  --ax-private-chip-px: var(--comp-padding-sm);
+  --ax-private-chip-height: var(--comp-height-sm);
+  --ax-private-chip-opacity: 1;
+  --ax-private-chip-gap: var(--comp-gap-sm);
+  --ax-private-chip-icon-size: var(--comp-icon-size-sm);
+  --ax-private-chip-shadow: var(--shadow-l1);
+  --ax-private-chip-touch-target: 44px;
+  --ax-private-chip-transition: all var(--duration-fast) var(--ease-in-out);
+
+  /* --- Tier 1.5: Nested Child Component Token Normalization --- */
+  --icon-accent: currentcolor;
+
+  /* --- Tier 2: Logic Gates (Shadow Overrides) --- */
+  --ax-chip-accent: var(--chip-accent, var(--ax-private-chip-accent));
+  --ax-chip-on-accent: var(--chip-on-accent, var(--ax-private-chip-on-accent));
+  --ax-chip-accent-container: var(--chip-accent-container, var(--ax-private-chip-accent-container));
+  --ax-chip-accent-border: var(--chip-accent-border, var(--ax-private-chip-accent-border));
+  --ax-chip-bg: var(--chip-bg, var(--ax-private-chip-bg));
+  --ax-chip-color: var(--chip-color, var(--ax-private-chip-color));
+  --ax-chip-border-color: var(--chip-border-color, var(--ax-private-chip-border-color));
+  --ax-chip-radius: var(--chip-radius, var(--ax-private-chip-radius));
+  --ax-chip-font-size: var(--chip-font-size, var(--ax-private-chip-font-size));
+  --ax-chip-px: var(--chip-px, var(--ax-private-chip-px));
+  --ax-chip-height: var(--chip-height, var(--ax-private-chip-height));
+  --ax-chip-opacity: var(--chip-opacity, var(--ax-private-chip-opacity));
+  --ax-chip-gap: var(--chip-gap, var(--ax-private-chip-gap));
+  --ax-chip-icon-size: var(--chip-icon-size, var(--ax-private-chip-icon-size));
+  --ax-chip-shadow: var(--chip-shadow, var(--ax-private-chip-shadow));
+  --ax-chip-touch-target: var(--chip-touch-target, var(--ax-private-chip-touch-target));
+  --ax-chip-transition: var(--chip-transition, var(--ax-private-chip-transition));
+}

@@ -1,0 +1,53 @@
+/* =========================
+   COMPONENT: IconButton Base
+   ROLE: Defines the structural DNA, square aspect ratio, and core reset styles.
+   Prefix: .ax-icon-btn
+   -------------------------
+   Rule: Structural DNA.
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-icon-btn                 → Root container (button)
+     svg                         → Nested icon element
+───────────────────────────────────────────── */
+
+.ax-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  appearance: none;
+
+  /* Surface */
+  background-color: var(--ax-icon-btn-bg);
+  color: var(--ax-icon-btn-color);
+  border: var(--ax-icon-btn-border-width) solid var(--ax-icon-btn-border-color);
+  border-radius: var(--ax-icon-btn-radius);
+
+  /* Dimensions & Interaction */
+  user-select: none;
+  transition: all var(--ax-icon-btn-transition-duration) var(--ax-icon-btn-transition-easing);
+
+  /* Reset */
+  margin: 0;
+  padding: 0;
+  outline: none;
+  overflow: visible;
+
+  /* Required for hit-area expansion */
+}
+
+/* Icon scaling & stroke logic */
+.ax-icon-btn :where(svg) {
+  width: 50%;
+
+  /* Source of Truth parity */
+  height: 50%;
+  stroke-width: var(--ax-icon-btn-stroke);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+
+  /* Must be above hit-area expander */
+}

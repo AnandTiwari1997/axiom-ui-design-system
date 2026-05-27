@@ -1,0 +1,17 @@
+{
+  "name": "@axiom-ui/showcase",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@axiom-ui/css-core": "*",
+    "@axiom-ui/react": "*",
+    "@axiom-ui/icons-react": "*",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  }
+}

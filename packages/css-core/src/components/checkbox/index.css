@@ -1,0 +1,14 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Composition Entrypoint
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Rule 280 (Strict Order composition of BEM/SMACSS sheets)
+   ========================================================================== */
+
+@import url("./checkbox.tokens.css");
+@import url("./checkbox.base.css");
+@import url("./checkbox.layout.css");
+@import url("./checkbox.variants.css");
+@import url("./checkbox.interactions.css");
+@import url("./checkbox.states.css");

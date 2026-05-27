@@ -1,0 +1,19 @@
+/* =========================
+   LAYER: Semantic Tokens
+   TYPE: Motion
+   -------------------------
+   Rule: Bridge Primitives to Design Intent.
+   ========================= */
+
+:root {
+  /* Intent-based Durations */
+  --duration-fast: var(--primitive-duration-fast);
+  --duration-normal: var(--primitive-duration-normal);
+  --duration-slow: var(--primitive-duration-slow);
+  --duration-utility: var(--primitive-duration-utility);
+
+  /* Intent-based Easing */
+  --ease-in-out: var(--primitive-ease-in-out);
+  --ease-out-expo: var(--primitive-ease-out-expo);
+  --ease-in-expo: var(--primitive-ease-in-expo);
+}

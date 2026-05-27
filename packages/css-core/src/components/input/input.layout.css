@@ -1,0 +1,34 @@
+/* =========================
+   COMPONENT: Input Layout
+   ROLE: Internal Positioning & Spacing.
+   Prefix: .ax-input
+   -------------------------
+   Rule: Positioning properties only.
+   ========================= */
+
+.ax-input__container--leading .ax-input__field {
+  padding-left: var(--ax-input-icon-gap-leading);
+}
+
+.ax-input__container--trailing .ax-input__field {
+  padding-right: var(--ax-input-icon-gap-trailing);
+}
+
+.ax-input__icon,
+.ax-input__icon--leading,
+.ax-input__icon--trailing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  width: var(--ax-input-icon-size);
+  height: var(--ax-input-icon-size);
+}
+
+.ax-input__icon--leading {
+  margin-left: var(--ax-input-px);
+}
+
+.ax-input__icon--trailing {
+  margin-right: var(--ax-input-px);
+}

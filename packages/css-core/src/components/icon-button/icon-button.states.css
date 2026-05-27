@@ -1,0 +1,14 @@
+/* =========================
+   COMPONENT: IconButton States
+   ROLE: Manages logical states (loading) and terminal states (disabled).
+   Prefix: .ax-icon-btn
+   -------------------------
+   Rule: Terminal States (Section 11.2)
+   ========================= */
+
+/* --- Loading State --- */
+.ax-icon-btn:where(.is-loading) {
+  cursor: wait;
+  pointer-events: none;
+  opacity: var(--ax-icon-btn-loading-opacity);
+}

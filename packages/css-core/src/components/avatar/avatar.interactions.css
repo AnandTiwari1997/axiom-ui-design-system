@@ -1,0 +1,42 @@
+/* ==========================================================================
+   COMPONENT: Avatar
+   ROLE: Interaction states and micro-interactions
+   Prefix: .ax-avatar
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+.ax-avatar {
+  transition:
+    background-color var(--ax-avatar-transition-duration) var(--ax-avatar-transition-timing),
+    color var(--ax-avatar-transition-duration) var(--ax-avatar-transition-timing),
+    border-color var(--ax-avatar-transition-duration) var(--ax-avatar-transition-timing),
+    filter var(--ax-avatar-transition-duration) var(--ax-avatar-transition-timing),
+    transform var(--ax-avatar-transition-duration) var(--ax-avatar-transition-timing);
+}
+
+.ax-avatar:where(.is-interactive) {
+  cursor: pointer;
+}
+
+.ax-avatar:where(.is-interactive):where(:hover) {
+  filter: brightness(var(--ax-avatar-hover-brightness));
+}
+
+.ax-avatar:where(.is-interactive):where(:active) {
+  transform: scale(var(--ax-avatar-active-scale));
+}
+
+.ax-avatar:where(:focus-visible) {
+  outline: var(--border-thick, 2px) solid var(--color-primary);
+  outline-offset: var(--space-0-5, 2px);
+}
+
+/* Prefers Reduced Motion Media Query Integration */
+
+/* @media (prefers-reduced-motion: reduce) {
+  .ax-avatar {
+    --ax-private-avatar-transition-duration: 0ms;
+    --ax-private-avatar-active-scale: 1;
+  }
+} */

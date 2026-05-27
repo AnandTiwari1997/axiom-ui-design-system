@@ -1,0 +1,98 @@
+/* =========================
+   COMPONENT: Button Tokens
+   ROLE: Centralizes Tier 1 (Modifiable) and Tier 2 (Read-Only) token definitions.
+   Prefix: --ax-btn-
+   -------------------------
+   Rule: Tiered Shadow Variable Pattern.
+   ========================= */
+
+.ax-btn {
+   /* --- 1. INTERNAL MODIFIABLE TOKENS (Tier 1) --- */
+
+   /* These represent the internal default state.
+     Modified ONLY by variants in variants.css, states.css, or interaction.css */
+
+   /* Accent */
+   --ax-private-btn-accent: var(--color-primary);
+   --ax-private-btn-on-accent: var(--color-on-primary);
+
+   /* Surface & Border Defaults */
+   --ax-private-btn-bg: var(--ax-btn-accent);
+   --ax-private-btn-color: var(--ax-btn-on-accent);
+   --ax-private-btn-border-color: transparent;
+   --ax-private-btn-radius: var(--comp-radius);
+   --ax-private-btn-border-width: var(--comp-border-width);
+
+   /* Dimension Defaults */
+   --ax-private-btn-height: var(--comp-height-md);
+   --ax-private-btn-px: var(--comp-padding-md);
+   --ax-private-btn-gap: var(--comp-gap-md);
+   --ax-private-btn-touch-target: var(--size-touch-target, 44px);
+
+   /* Typography Defaults */
+   --ax-private-btn-font-family: var(--font-family-base);
+   --ax-private-btn-font-size: var(--font-size-body-md);
+   --ax-private-btn-font-weight: var(--font-weight-semibold);
+   --ax-private-btn-line-height: var(--leading-none);
+
+   /* Iconography Defaults */
+   --ax-private-btn-icon-size: var(--comp-icon-ratio, 1.25em);
+
+   /* Motion Defaults */
+   --ax-private-btn-transition-duration: var(--duration-fast);
+   --ax-private-btn-transition-easing: var(--ease-in-out);
+
+   /* State Defaults */
+   --ax-private-btn-disabled-opacity: var(--opacity-disabled);
+   --ax-private-btn-loading-opacity: var(--opacity-muted);
+   --ax-private-btn-z-index: var(--z-flat);
+
+   /* --- 2. INTERNAL READ-ONLY TOKENS (Tier 2) --- */
+
+   /* Consumed by styles. Wired to Shadow Overrides. */
+
+   /* Accent */
+   --ax-btn-accent: var(--ax-private-btn-accent);
+   --ax-btn-on-accent: var(--ax-private-btn-on-accent);
+
+   /* Surface & Border */
+   --ax-btn-bg: var(--btn-bg, var(--ax-private-btn-bg));
+   --ax-btn-color: var(--btn-color, var(--ax-private-btn-color));
+   --ax-btn-border-color: var(--btn-border-color, var(--ax-private-btn-border-color));
+   --ax-btn-radius: var(--btn-radius, var(--ax-private-btn-radius));
+   --ax-btn-border-width: var(--btn-border-width, var(--ax-private-btn-border-width));
+
+   /* Dimensions */
+   --ax-btn-height: var(--btn-height, var(--ax-private-btn-height));
+   --ax-btn-px: var(--btn-px, var(--ax-private-btn-px));
+   --ax-btn-gap: var(--btn-gap, var(--ax-private-btn-gap));
+   --ax-btn-touch-target: var(--btn-touch-target, var(--ax-private-btn-touch-target));
+
+   /* Typography */
+   --ax-btn-font-family: var(--btn-font-family, var(--ax-private-btn-font-family));
+   --ax-btn-font-size: var(--btn-font-size, var(--ax-private-btn-font-size));
+   --ax-btn-font-weight: var(--btn-font-weight, var(--ax-private-btn-font-weight));
+   --ax-btn-line-height: var(--btn-line-height, var(--ax-private-btn-line-height));
+
+   /* Iconography */
+   --ax-btn-icon-size: var(--btn-icon-size, var(--ax-private-btn-icon-size));
+
+   /* Interaction Logic (Reactive to Read-Only BG) */
+   --ax-btn-hover-bg: var(--btn-hover-bg, var(--ax-private-btn-hover-bg));
+   --ax-btn-active-bg: var(--btn-active-bg, var(--ax-private-btn-active-bg));
+   --ax-btn-hover-shadow: var(--btn-hover-shadow, var(--shadow-l1));
+
+   /* Focus */
+   --ax-btn-focus-outline-color: var(--btn-focus-outline-color, var(--ax-btn-accent));
+   --ax-btn-focus-outline-width: var(--btn-focus-outline-width, var(--border-thick));
+   --ax-btn-focus-outline-offset: var(--btn-focus-outline-offset, var(--space-0-5));
+
+   /* Motion */
+   --ax-btn-transition-duration: var(--btn-transition-duration, var(--ax-private-btn-transition-duration));
+   --ax-btn-transition-easing: var(--btn-transition-easing, var(--ax-private-btn-transition-easing));
+
+   /* Stacking & States */
+   --ax-btn-z-index: var(--btn-z-index, var(--ax-private-btn-z-index));
+   --ax-btn-disabled-opacity: var(--btn-disabled-opacity, var(--ax-private-btn-disabled-opacity));
+   --ax-btn-loading-opacity: var(--btn-loading-opacity, var(--ax-private-btn-loading-opacity));
+}

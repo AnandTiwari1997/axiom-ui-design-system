@@ -1,0 +1,89 @@
+/* ==========================================================================
+   COMPONENT: Slider
+   TYPE: Variants
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Assign ONLY to Tier 1 LHS private variables (--ax-private-slider-*).
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   1. STRUCTURAL SIZES
+   ───────────────────────────────────────────── */
+
+/* Small Size */
+.ax-slider--size-sm {
+  --ax-private-slider-track-height: var(--border-thick);
+  --ax-private-slider-thumb-size: var(--space-3);
+  --ax-private-slider-label-font: var(--font-size-body-sm);
+  --ax-private-slider-value-font: var(--font-size-label-sm);
+  --ax-private-slider-helper-font: var(--font-size-label-sm);
+}
+
+/* Medium Size (Default) */
+.ax-slider--size-md {
+  --ax-private-slider-track-height: var(--space-1);
+  --ax-private-slider-thumb-size: var(--space-4);
+  --ax-private-slider-label-font: var(--font-size-body-md);
+  --ax-private-slider-value-font: var(--font-size-label-md);
+  --ax-private-slider-helper-font: var(--font-size-label-md);
+}
+
+/* Large Size */
+.ax-slider--size-lg {
+  --ax-private-slider-track-height: var(--space-2);
+  --ax-private-slider-thumb-size: var(--space-5);
+  --ax-private-slider-label-font: var(--font-size-body-lg);
+  --ax-private-slider-value-font: var(--font-size-label-lg);
+  --ax-private-slider-helper-font: var(--font-size-label-lg);
+}
+
+/* ─────────────────────────────────────────────
+   2. VISUAL VARIANTS
+   ───────────────────────────────────────────── */
+
+/* Default Solid Variant */
+.ax-slider--variant-default {
+  --ax-private-slider-color-thumb-bg: var(--ax-private-slider-color-fill);
+  --ax-private-slider-color-thumb-border: var(--ax-private-slider-color-fill);
+}
+
+/* Outline Variant (White/neutral background for the thumb toggle handle) */
+.ax-slider--variant-outline {
+  --ax-private-slider-color-thumb-bg: var(--color-white);
+  --ax-private-slider-color-thumb-border: var(--ax-private-slider-color-fill);
+}
+
+/* ─────────────────────────────────────────────
+   3. SEMANTIC ACCENTS
+   ───────────────────────────────────────────── */
+
+.ax-slider--accent-primary {
+  --ax-private-slider-color-fill: var(--color-primary);
+  --ax-private-slider-color-thumb-border: var(--color-primary);
+}
+
+.ax-slider--accent-secondary {
+  --ax-private-slider-color-fill: var(--color-secondary);
+  --ax-private-slider-color-thumb-border: var(--color-secondary);
+}
+
+.ax-slider--accent-success {
+  --ax-private-slider-color-fill: var(--color-success);
+  --ax-private-slider-color-thumb-border: var(--color-success);
+}
+
+.ax-slider--accent-warning {
+  --ax-private-slider-color-fill: var(--color-warning);
+  --ax-private-slider-color-thumb-border: var(--color-warning);
+}
+
+.ax-slider--accent-danger {
+  --ax-private-slider-color-fill: var(--color-error);
+  --ax-private-slider-color-thumb-border: var(--color-error);
+}
+
+.ax-slider--accent-info {
+  --ax-private-slider-color-fill: var(--color-info);
+  --ax-private-slider-color-thumb-border: var(--color-info);
+}

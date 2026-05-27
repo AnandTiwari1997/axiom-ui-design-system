@@ -1,0 +1,65 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-progress-bar-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-progress-bar-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+:where(.ax-progress-bar) {
+  /* --- 1. Internal Modifiable Variables (Tier 1 LHS) --- */
+
+  /* Typography */
+  --ax-private-progress-bar-label-font: var(--font-size-body-md);
+  --ax-private-progress-bar-label-weight: var(--font-weight-medium);
+  --ax-private-progress-bar-value-font: var(--font-size-label-md);
+  --ax-private-progress-bar-helper-font: var(--font-size-label-md);
+
+  /* Colors */
+  --ax-private-progress-bar-track-bg: var(--color-surface-container-highest);
+  --ax-private-progress-bar-track-border: none;
+  --ax-private-progress-bar-fill-bg: var(--color-primary);
+  --ax-private-progress-bar-accent-color: var(--color-primary);
+  --ax-private-progress-bar-color-label: var(--color-on-surface);
+  --ax-private-progress-bar-color-value: var(--color-on-surface-variant);
+  --ax-private-progress-bar-color-hint: var(--color-on-surface-variant);
+  --ax-private-progress-bar-color-error: var(--color-error);
+
+  /* Dimensions */
+  --ax-private-progress-bar-height: var(--space-1);
+  --ax-private-progress-bar-radius: var(--radius-default);
+  --ax-private-progress-bar-gap: var(--space-2);
+
+  /* Visual Effects & Motion */
+  --ax-private-progress-bar-opacity: var(--opacity-opaque);
+  --ax-private-progress-bar-animation: none;
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-progress-bar-label-font: var(--progress-bar-label-font, var(--ax-private-progress-bar-label-font));
+  --ax-progress-bar-label-weight: var(--progress-bar-label-weight, var(--ax-private-progress-bar-label-weight));
+  --ax-progress-bar-value-font: var(--progress-bar-value-font, var(--ax-private-progress-bar-value-font));
+  --ax-progress-bar-helper-font: var(--progress-bar-helper-font, var(--ax-private-progress-bar-helper-font));
+
+  /* Colors */
+  --ax-progress-bar-track-bg: var(--progress-bar-track-bg, var(--ax-private-progress-bar-track-bg));
+  --ax-progress-bar-track-border: var(--progress-bar-track-border, var(--ax-private-progress-bar-track-border));
+  --ax-progress-bar-fill-bg: var(--progress-bar-fill-bg, var(--ax-private-progress-bar-fill-bg));
+  --ax-progress-bar-accent-color: var(--progress-bar-accent-color, var(--ax-private-progress-bar-accent-color));
+  --ax-progress-bar-color-label: var(--progress-bar-color-label, var(--ax-private-progress-bar-color-label));
+  --ax-progress-bar-color-value: var(--progress-bar-color-value, var(--ax-private-progress-bar-color-value));
+  --ax-progress-bar-color-hint: var(--progress-bar-color-hint, var(--ax-private-progress-bar-color-hint));
+  --ax-progress-bar-color-error: var(--progress-bar-color-error, var(--ax-private-progress-bar-color-error));
+
+  /* Dimensions */
+  --ax-progress-bar-height: var(--progress-bar-height, var(--ax-private-progress-bar-height));
+  --ax-progress-bar-radius: var(--progress-bar-radius, var(--ax-private-progress-bar-radius));
+  --ax-progress-bar-gap: var(--progress-bar-gap, var(--ax-private-progress-bar-gap));
+
+  /* Visual Effects & Motion */
+  --ax-progress-bar-opacity: var(--progress-bar-opacity, var(--ax-private-progress-bar-opacity));
+  --ax-progress-bar-animation: var(--progress-bar-animation, var(--ax-private-progress-bar-animation));
+}

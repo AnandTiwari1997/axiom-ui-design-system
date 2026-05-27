@@ -1,0 +1,29 @@
+/* =========================
+   COMPONENT: Spinner
+   ROLE: Component-local Logical and Validation States
+   Prefix: .ax-spinner
+   -------------------------
+   Rule: Specificity Normalization (is- prefix)
+   ========================= */
+
+/* --- 1. Terminal States (Spec: axiom-ui-spinner.md) --- */
+
+.ax-spinner:where(.is-error) {
+  --ax-private-spinner-animation: none;
+  --ax-private-spinner-color: var(--color-error);
+  --ax-private-spinner-label-color: var(--color-error);
+  --ax-private-spinner-hint-color: var(--color-error);
+  --ax-private-spinner-error-color: var(--color-error);
+
+  /* Cease animation on error */
+}
+
+.ax-spinner:where(.is-disabled) {
+  --ax-private-spinner-animation: none;
+  --ax-private-spinner-opacity: var(--opacity-disabled);
+
+  /* Cease animation and dim visually on disabled */
+}
+
+/* NOTE: Indeterminate is the default state and requires no extra selector logic. 
+   Progress logic has been removed to maintain indeterminate-only focus. */

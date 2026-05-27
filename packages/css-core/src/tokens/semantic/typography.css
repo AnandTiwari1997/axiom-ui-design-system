@@ -1,0 +1,71 @@
+/* =========================
+   LAYER: Semantic Tokens
+   TYPE: Typography
+   -------------------------
+   Rule: Bridge Primitives to Design Intent.
+   ========================= */
+
+:root {
+  /* Font Families */
+  --font-family-base: var(--primitive-font-family-base);
+  --font-family-mono: var(--primitive-font-family-mono);
+
+  /* Font Weights */
+  --font-weight-thin: var(--primitive-font-weight-thin);
+  --font-weight-light: var(--primitive-font-weight-light);
+  --font-weight-regular: var(--primitive-font-weight-regular);
+  --font-weight-medium: var(--primitive-font-weight-medium);
+  --font-weight-semibold: var(--primitive-font-weight-semibold);
+  --font-weight-bold: var(--primitive-font-weight-bold);
+  --font-weight-extra-bold: var(--primitive-font-weight-extra-bold);
+  --font-weight-heavy: var(--primitive-font-weight-heavy);
+
+  /* Font Sizes: Roles */
+  --font-size-display-xl: var(--primitive-font-size-fluid-display-xl);
+  --font-size-display-md: var(--primitive-font-size-fluid-display-md);
+  --font-size-heading-xl: var(--primitive-font-size-fluid-heading-xl);
+  --font-size-heading-lg: var(--primitive-font-size-fluid-heading-lg);
+  --font-size-heading-sm: var(--primitive-font-size-18);
+  --font-size-body-lead: var(--primitive-font-size-18);
+  --font-size-body-lg: var(--primitive-font-size-16);
+  --font-size-body-md: var(--primitive-font-size-14);
+  --font-size-label-md: var(--primitive-font-size-12);
+  --font-size-label-sm: var(--primitive-font-size-12); /* Bridge for components using sm scale */
+  --font-size-micro-data: var(--primitive-font-size-10);
+
+  /* Fluid Font Sizes: Roles (Pattern 2) - 100% Tokenized */
+  --font-fluid-display-xl: clamp(var(--primitive-font-size-36), 5vw + var(--primitive-font-size-16), var(--primitive-font-size-60));
+  --font-fluid-heading-xl: clamp(var(--primitive-font-size-24), 3vw + var(--primitive-font-size-16), var(--primitive-font-size-36));
+  --font-fluid-heading-lg: clamp(var(--primitive-font-size-20), 2vw + var(--primitive-font-size-16), var(--primitive-font-size-28));
+  --font-fluid-body-lg: clamp(var(--primitive-font-size-18), 1vw + var(--primitive-font-size-16), var(--primitive-font-size-20));
+  --font-fluid-body-md: clamp(var(--primitive-font-size-14), 0.5vw + var(--primitive-font-size-12), var(--primitive-font-size-16));
+  --font-fluid-label-md: clamp(var(--primitive-font-size-12), 0.2vw + var(--primitive-font-size-10), var(--primitive-font-size-14));
+
+  /* Line Heights: Roles */
+  --leading-display-xl: var(--primitive-leading-tight);
+  --leading-display-md: var(--primitive-leading-snug);
+  --leading-heading-lg: var(--primitive-leading-normal);
+  --leading-heading-sm: var(--primitive-leading-relaxed);
+  --leading-body-lead: var(--primitive-leading-loose);
+  --leading-body-md: var(--primitive-leading-loose);
+  --leading-none: var(--primitive-leading-none);
+  --leading-label-md: var(--primitive-leading-none);
+  --leading-micro-data: var(--primitive-leading-none);
+
+  /* Letter Spacing: Roles */
+  --tracking-display-xl: var(--primitive-tracking-tightest);
+  --tracking-display-md: var(--primitive-tracking-tighter);
+  --tracking-heading-lg: var(--primitive-tracking-tight);
+  --tracking-heading-sm: var(--primitive-tracking-normal);
+  --tracking-body-lead: var(--primitive-tracking-wide);
+  --tracking-body-md: var(--primitive-tracking-wider);
+  --tracking-label-md: var(--primitive-tracking-widest);
+  --tracking-micro-data: var(--primitive-tracking-micro);
+
+  /* Spacing Gaps (Vertical Rhythm) */
+  --label-gap: var(--space-2);
+  --helper-gap: var(--space-1);
+  --type-gap-large: var(--space-12);
+  --type-gap-medium: var(--space-6);
+  --type-gap-small: var(--space-4);
+}

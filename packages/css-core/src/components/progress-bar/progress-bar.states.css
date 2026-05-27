@@ -1,0 +1,51 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar States
+   ROLE: Runtime Logic States & Animations
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Assign ONLY to Tier 1 LHS private variables (--ax-private-progress-bar-*).
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   1. LOGICAL STATES
+   ───────────────────────────────────────────── */
+
+/* Indeterminate State */
+.ax-progress-bar:where(.is-indeterminate) {
+  --ax-private-progress-bar-animation: ax-indeterminate-progress-smooth 2s infinite ease-in-out;
+}
+
+/* Disabled State (High Priority) */
+.ax-progress-bar:where(.is-disabled) {
+  --ax-private-progress-bar-animation: none;
+}
+
+/* Error State (High Priority) */
+.ax-progress-bar:where(.is-error) {
+  --ax-private-progress-bar-accent-color: var(--color-error);
+  --ax-private-progress-bar-fill-bg: var(--color-error);
+  --ax-private-progress-bar-color-label: var(--color-error);
+  --ax-private-progress-bar-color-value: var(--color-error);
+  --ax-private-progress-bar-color-hint: var(--color-error);
+  --ax-private-progress-bar-color-error: var(--color-error);
+  --ax-private-progress-bar-animation: none;
+}
+
+/* ─────────────────────────────────────────────
+   2. MOTION & KINETIC KEYFRAMES
+   ───────────────────────────────────────────── */
+
+@keyframes ax-indeterminate-progress-smooth {
+  0% {
+    transform: translateX(-150%) scaleX(0.4);
+  }
+
+  50% {
+    transform: translateX(0%) scaleX(1.2);
+  }
+
+  100% {
+    transform: translateX(150%) scaleX(0.4);
+  }
+}

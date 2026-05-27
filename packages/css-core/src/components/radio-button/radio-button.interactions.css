@@ -1,0 +1,36 @@
+/* ==========================================================================
+   COMPONENT: RadioButton
+   ROLE: Reactive Interaction States (Hover & Focus)
+   Prefix: .ax-radio
+   --------------------------------------------------------------------------
+   Rule: Rule 13 (Reactive Logic) + Centralized Tokens.
+   Rule: Precedence Gates - Apply to Tier 1 LHS private variables.
+   ========================================================================== */
+
+/* --- Hover State --- */
+@media (hover: hover) {
+  /* Default Hover (Unchecked) */
+  .ax-radio:where(:not(.is-disabled, .is-error, .is-checked):hover):where(:not(:has(.ax-radio__input:checked))) {
+    --ax-private-radio-border-color: var(--color-outline);
+    --ax-private-radio-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--color-outline), transparent 92%);
+  }
+
+  /* Checked Hover (Uses accent color shadow for themed glow) */
+  .ax-radio:where(:not(.is-disabled, .is-error):hover).is-checked,
+  .ax-radio:where(:not(.is-disabled, .is-error):hover):where(:has(.ax-radio__input:checked)) {
+    --ax-private-radio-border-color: var(--ax-radio-accent);
+    --ax-private-radio-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--ax-radio-accent), transparent 92%);
+  }
+
+  /* Error Hover */
+  .ax-radio:where(:not(.is-disabled).is-error:hover) {
+    --ax-private-radio-border-color: var(--ax-radio-error-color);
+    --ax-private-radio-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--ax-radio-error-color), transparent 92%);
+  }
+}
+
+/* --- Focus State --- */
+.ax-radio:where(:has(.ax-radio__input:focus-visible)) {
+  --ax-private-radio-border-color: var(--ax-radio-accent);
+  --ax-private-radio-shadow: 0 0 0 var(--border-thick, 2px) var(--color-white), 0 0 0 var(--space-1) var(--ax-radio-accent);
+}

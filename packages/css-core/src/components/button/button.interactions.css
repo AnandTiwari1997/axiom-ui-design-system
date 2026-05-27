@@ -1,0 +1,23 @@
+/* =========================
+   COMPONENT: Button Interactions
+   Prefix: .ax-btn
+   -------------------------
+   Rule: Native Browser States.
+   ========================= */
+
+@media (hover: hover) {
+  .ax-btn:where(:not(.is-disabled, .is-loading)):hover {
+    background-color: var(--ax-btn-hover-bg);
+    box-shadow: var(--ax-btn-hover-shadow);
+  }
+}
+
+.ax-btn:where(:not(.is-disabled, .is-loading)):active {
+  background-color: var(--ax-btn-active-bg);
+  transform: translateY(1px);
+}
+
+.ax-btn:focus-visible {
+  outline: var(--ax-btn-focus-outline-width) solid var(--ax-btn-focus-outline-color);
+  outline-offset: var(--ax-btn-focus-outline-offset);
+}

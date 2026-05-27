@@ -1,0 +1,75 @@
+/* ==========================================================================
+   COMPONENT: Avatar
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-avatar
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-avatar-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-avatar-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+.ax-avatar {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Dimensions */
+  --ax-private-avatar-size: var(--space-10, 40px);
+  --ax-private-avatar-radius: var(--radius-default, 4px);
+  --ax-private-avatar-border-width: var(--border-thick, 2px);
+  --ax-private-avatar-border-style: solid;
+
+  /* Semantic Accent Variable Anchor */
+  --ax-private-avatar-accent: var(--color-primary-container, #e2e8f0);
+  --ax-private-avatar-accent-color: var(--color-on-primary-container, #0f172a);
+
+  /* Colors derived dynamically from Accent variables */
+  --ax-private-avatar-bg: var(--ax-avatar-accent);
+  --ax-private-avatar-color: var(--ax-avatar-accent-color);
+  --ax-private-avatar-border-color: transparent;
+
+  /* Typography */
+  --ax-private-avatar-font-family: var(--font-family-base, inherit);
+  --ax-private-avatar-font-size: var(--font-size-body-md, 14px);
+
+  /* Badge Settings */
+  --ax-private-avatar-badge-size: var(--space-2, 8px);
+  --ax-private-avatar-badge-bg: var(--color-success, #22c55e);
+  --ax-private-avatar-badge-border-color: var(--color-surface, #fff);
+
+  /* Motion & Effects */
+  --ax-private-avatar-transition-duration: var(--duration-fast, 150ms);
+  --ax-private-avatar-transition-timing: var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
+  --ax-private-avatar-hover-brightness: var(--brightness-hover, 0.95);
+  --ax-private-avatar-active-scale: var(--scale-active, 0.97);
+  --ax-private-avatar-opacity: 1;
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Dimensions */
+  --ax-avatar-size: var(--avatar-size, var(--ax-private-avatar-size));
+  --ax-avatar-radius: var(--avatar-radius, var(--ax-private-avatar-radius));
+  --ax-avatar-border-width: var(--avatar-border-width, var(--ax-private-avatar-border-width));
+  --ax-avatar-border-style: var(--avatar-border-style, var(--ax-private-avatar-border-style));
+
+  /* Colors */
+  --ax-avatar-bg: var(--avatar-bg, var(--ax-private-avatar-bg));
+  --ax-avatar-color: var(--avatar-color, var(--ax-private-avatar-color));
+  --ax-avatar-border-color: var(--avatar-border-color, var(--ax-private-avatar-border-color));
+  --ax-avatar-accent: var(--avatar-accent, var(--ax-private-avatar-accent));
+  --ax-avatar-accent-color: var(--avatar-accent-color, var(--ax-private-avatar-accent-color));
+
+  /* Typography */
+  --ax-avatar-font-family: var(--avatar-font-family, var(--ax-private-avatar-font-family));
+  --ax-avatar-font-size: var(--avatar-font-size, var(--ax-private-avatar-font-size));
+
+  /* Badge Settings */
+  --ax-avatar-badge-size: var(--avatar-badge-size, var(--ax-private-avatar-badge-size));
+  --ax-avatar-badge-bg: var(--avatar-badge-bg, var(--ax-private-avatar-badge-bg));
+  --ax-avatar-badge-border-color: var(--avatar-badge-border-color, var(--ax-private-avatar-badge-border-color));
+
+  /* Motion & Effects */
+  --ax-avatar-transition-duration: var(--avatar-transition-duration, var(--ax-private-avatar-transition-duration));
+  --ax-avatar-transition-timing: var(--avatar-transition-timing, var(--ax-private-avatar-transition-timing));
+  --ax-avatar-hover-brightness: var(--avatar-hover-brightness, var(--ax-private-avatar-hover-brightness));
+  --ax-avatar-active-scale: var(--avatar-active-scale, var(--ax-private-avatar-active-scale));
+  --ax-avatar-opacity: var(--avatar-opacity, var(--ax-private-avatar-opacity));
+}

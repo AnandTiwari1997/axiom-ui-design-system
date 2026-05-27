@@ -1,0 +1,23 @@
+/* =========================
+   COMPONENT: Icon Tokens
+   ROLE: Centralizes logic gates and tiered variable pattern for the Icon component.
+   -------------------------
+   Tier 1: --_ax-icon-* (Internal Modifiable)
+   Tier 2: --ax-icon-*  (Internal Read-Only Gate)
+   ========================= */
+
+.ax-icon {
+  /* --- 1. INTERNAL MODIFIABLE VARIABLES (Tier 1) --- */
+  --ax-private-icon-accent: currentcolor;
+  --ax-private-icon-size: var(--icon-size-md, 24px);
+  --ax-private-icon-stroke-width: var(--icon-stroke-weight, 1);
+  --ax-private-icon-stroke-color: currentcolor;
+  --ax-private-icon-fill: none;
+
+  /* --- 2. INTERNAL READ-ONLY TOKENS (Tier 2) --- */
+  --ax-icon-accent: var(--icon-accent, var(--ax-private-icon-accent));
+  --ax-icon-size: var(--icon-size, var(--ax-private-icon-size));
+  --ax-icon-stroke-width: var(--icon-stroke-width, var(--ax-private-icon-stroke-width));
+  --ax-icon-stroke-color: var(--icon-stroke-color, var(--ax-private-icon-stroke-color));
+  --ax-icon-fill: var(--icon-fill, var(--ax-private-icon-fill));
+}

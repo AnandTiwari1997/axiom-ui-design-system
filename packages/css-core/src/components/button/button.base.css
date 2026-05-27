@@ -1,0 +1,67 @@
+/* =========================
+   COMPONENT: Button Base
+   Prefix: .ax-btn
+   -------------------------
+   Rule: Structural DNA.
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-btn                   → Root container (Role)
+     .ax-btn__content        → Child element (Role)
+       .ax-btn__icon         → Nested element (Role)
+       .ax-btn__label        → Nested element (Role)
+───────────────────────────────────────────── */
+
+.ax-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  appearance: none;
+  border: var(--ax-btn-border-width) solid var(--ax-btn-border-color);
+  background-color: var(--ax-btn-bg);
+  color: var(--ax-btn-color);
+  border-radius: var(--ax-btn-radius);
+  transition: all var(--ax-btn-transition-duration) var(--ax-btn-transition-easing);
+  user-select: none;
+  text-decoration: none;
+  font-family: var(--ax-btn-font-family);
+  font-weight: var(--ax-btn-font-weight);
+  white-space: nowrap;
+
+  /* Reset */
+  margin: 0;
+  outline: none;
+
+  /* Intrinsic-first (Section 11) */
+}
+
+.ax-btn__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ax-btn-gap);
+  z-index: var(--ax-btn-z-index);
+  pointer-events: none;
+}
+
+.ax-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ax-btn-icon-size);
+  height: var(--ax-btn-icon-size);
+  flex-shrink: 0;
+}
+
+.ax-btn__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ax-btn__label {
+  font-size: var(--ax-btn-font-size);
+  line-height: var(--ax-btn-line-height);
+  position: relative;
+}

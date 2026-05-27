@@ -1,0 +1,19 @@
+/* =========================
+   LAYER: Primitive Tokens
+   TYPE: Motion
+   -------------------------
+   Rule: Raw absolute values only. No design intent.
+   ========================= */
+
+:root {
+  /* Durations */
+  --primitive-duration-fast: 150ms;
+  --primitive-duration-normal: 250ms;
+  --primitive-duration-slow: 450ms;
+  --primitive-duration-utility: 200ms;
+
+  /* Easing Curves */
+  --primitive-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --primitive-ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --primitive-ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+}

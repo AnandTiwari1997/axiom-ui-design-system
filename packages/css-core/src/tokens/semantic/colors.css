@@ -1,0 +1,37 @@
+/* =========================
+   LAYER: Semantic Tokens
+   TYPE: Colors (Common)
+   -------------------------
+   Rule: Bridge Primitives to Design Intent.
+   Shared across all themes.
+   ========================= */
+
+:root {
+  /* Grayscale / Neutrals */
+  --color-white: var(--primitive-color-white);
+  --color-black: var(--primitive-color-black);
+  --color-transparent: var(--primitive-color-transparent);
+
+  /* Status: Error */
+  --color-error: var(--primitive-color-red-600);
+  --color-error-light: var(--primitive-color-red-50);
+  --color-error-muted: var(--primitive-color-red-600);
+  --color-on-error: var(--primitive-color-white);
+
+  /* Status: Success */
+  --color-success: var(--primitive-color-green-600);
+  --color-on-success: var(--primitive-color-white);
+
+  /* Status: Warning */
+  --color-warning: var(--primitive-color-amber-600);
+  --color-on-warning: var(--primitive-color-slate-950);
+
+  /* Status: Info */
+  --color-info: var(--primitive-color-cyan-600);
+  --color-on-info: var(--primitive-color-white);
+
+  /* Opacity Scale */
+  --opacity-disabled: var(--primitive-opacity-38);
+  --opacity-muted: var(--primitive-opacity-80);
+  --opacity-opaque: var(--primitive-opacity-100);
+}

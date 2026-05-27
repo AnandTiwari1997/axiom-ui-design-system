@@ -1,0 +1,49 @@
+/* ==========================================================================
+   COMPONENT: Avatar
+   ROLE: Theme visual variants, semantic accents, and status dots
+   Prefix: .ax-avatar
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* --- 1. Semantic Accent Themes --- */
+
+.ax-avatar--accent-primary {
+  --ax-private-avatar-accent: var(--color-primary-container);
+  --ax-private-avatar-accent-color: var(--color-on-primary-container);
+}
+
+.ax-avatar--accent-secondary {
+  --ax-private-avatar-accent: var(--color-secondary-container);
+  --ax-private-avatar-accent-color: var(--color-on-secondary-container);
+}
+
+/* --- 2. Presence Status Indicators --- */
+
+.ax-avatar--status-online {
+  --ax-private-avatar-badge-bg: var(--color-success);
+}
+
+.ax-avatar--status-busy {
+  --ax-private-avatar-badge-bg: var(--color-error);
+}
+
+.ax-avatar--status-away {
+  --ax-private-avatar-badge-bg: var(--color-warning);
+}
+
+.ax-avatar--status-offline {
+  --ax-private-avatar-badge-bg: var(--color-outline);
+}
+
+/* --- 3. Visual Treatment Variants --- */
+
+.ax-avatar--variant-outline {
+  --ax-private-avatar-bg: transparent;
+  --ax-private-avatar-border-color: var(--ax-avatar-color);
+}
+
+.ax-avatar--variant-ghost {
+  --ax-private-avatar-bg: transparent;
+  --ax-private-avatar-border-color: transparent;
+}

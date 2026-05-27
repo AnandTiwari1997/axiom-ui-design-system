@@ -1,0 +1,57 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Logical State Configurations (Checked, Indeterminate, Error, Disabled)
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Use .base.modifier pattern (is-checked, is-error, is-disabled).
+   Rule: Modify ONLY Tier 1 internal properties.
+   ========================================================================== */
+
+/* --- Checked State --- */
+.ax-checkbox:where(.is-checked),
+.ax-checkbox:where(:has(.ax-checkbox__input:checked)) {
+  --ax-private-checkbox-bg: var(--ax-checkbox-checked-bg);
+  --ax-private-checkbox-border-color: var(--ax-checkbox-accent);
+  --ax-private-checkbox-icon-color: var(--ax-checkbox-checked-icon-color);
+  --ax-private-checkbox-icon-opacity: 1;
+}
+
+/* --- Indeterminate State --- */
+.ax-checkbox:where(.is-indeterminate) {
+  --ax-private-checkbox-bg: var(--ax-checkbox-checked-bg);
+  --ax-private-checkbox-border-color: var(--ax-checkbox-accent);
+  --ax-private-checkbox-icon-color: var(--ax-checkbox-checked-icon-color);
+  --ax-private-checkbox-icon-opacity: 1;
+}
+
+/* --- Error State (Visual Indicators & Feedback Motion) --- */
+.ax-checkbox:where(.is-error) {
+  --ax-private-checkbox-accent: var(--ax-checkbox-error-color);
+  --ax-private-checkbox-border-color: var(--ax-checkbox-error-color);
+  --ax-private-checkbox-label-color: var(--ax-checkbox-error-color);
+  --ax-private-checkbox-hint-color: var(--ax-checkbox-error-color);
+
+  animation: ax-checkbox-shake var(--duration-fast) var(--ease-in-out);
+}
+
+/* --- State Motion Animations --- */
+@keyframes ax-checkbox-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-checkbox:where(.is-error) {
+    animation: none;
+  }
+}

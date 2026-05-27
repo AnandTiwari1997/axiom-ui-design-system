@@ -1,0 +1,68 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: Variants
+   -------------------------
+   Rule: Variable-only re-assignments. No child targeting.
+   Rule: Only modify Tier 1 (--ax-private-select-*) variables.
+   ========================= */
+
+/* --- Size Variants --- */
+.ax-select--size-sm {
+  --ax-private-select-height: var(--comp-height-sm);
+  --ax-private-select-px: var(--comp-padding-sm);
+  --ax-private-select-font-size: var(--comp-font-size-sm);
+  --ax-private-select-icon-size: var(--comp-icon-size-sm);
+  --ax-private-select-label-font-size: var(--font-size-label-sm);
+}
+
+.ax-select--size-md {
+  --ax-private-select-height: var(--comp-height-md);
+  --ax-private-select-px: var(--comp-padding-md);
+  --ax-private-select-font-size: var(--comp-font-size-md);
+  --ax-private-select-icon-size: var(--comp-icon-size-md);
+  --ax-private-select-label-font-size: var(--font-size-label-md);
+}
+
+.ax-select--size-lg {
+  --ax-private-select-height: var(--comp-height-lg);
+  --ax-private-select-px: var(--comp-padding-lg);
+  --ax-private-select-font-size: var(--comp-font-size-lg);
+  --ax-private-select-icon-size: var(--comp-icon-size-lg);
+  --ax-private-select-label-font-size: var(--font-size-body-md);
+}
+
+/* --- Visual Variants --- */
+.ax-select--variant-default {
+  --ax-private-select-base-bg: var(--color-surface);
+  --ax-private-select-border-color: var(--color-outline-variant);
+}
+
+.ax-select--variant-ghost {
+  --ax-private-select-base-bg: var(--color-surface-container);
+  --ax-private-select-border-color: transparent;
+}
+
+/* --- Accent Variants --- */
+.ax-select--accent-primary {
+  --ax-private-select-accent: var(--color-primary);
+}
+
+.ax-select--accent-secondary {
+  --ax-private-select-accent: var(--color-secondary);
+}
+
+.ax-select--accent-success {
+  --ax-private-select-accent: var(--color-success);
+}
+
+.ax-select--accent-warning {
+  --ax-private-select-accent: var(--color-warning);
+}
+
+.ax-select--accent-danger {
+  --ax-private-select-accent: var(--color-error);
+}
+
+.ax-select--accent-info {
+  --ax-private-select-accent: var(--color-info);
+}

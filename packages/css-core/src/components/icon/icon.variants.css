@@ -1,0 +1,61 @@
+/* =========================
+   COMPONENT: Icon Variants
+   ROLE: Sizes, Accents, and Visual styles.
+   -------------------------
+   Rule: Visual Modifiers. (Strict LHS Tier 1)
+   ========================= */
+
+/* --- Size Variants --- */
+.ax-icon--size-sm {
+  --ax-private-icon-size: var(--icon-size-sm, 16px);
+}
+
+.ax-icon--size-md {
+  --ax-private-icon-size: var(--icon-size-md, 24px);
+}
+
+.ax-icon--size-lg {
+  --ax-private-icon-size: var(--icon-size-lg, 32px);
+}
+
+.ax-icon--size-xl {
+  --ax-private-icon-size: var(--icon-size-xl, 48px);
+}
+
+/* --- Visual Variants --- */
+.ax-icon--variant-default {
+  --ax-private-icon-fill: currentcolor;
+  --ax-private-icon-stroke-color: none;
+  --ax-private-icon-stroke-width: 0;
+}
+
+.ax-icon--variant-outline {
+  --ax-private-icon-fill: none;
+  --ax-private-icon-stroke-color: currentcolor;
+  --ax-private-icon-stroke-width: 1;
+}
+
+/* --- Accent Variants --- */
+.ax-icon--accent-primary {
+  --ax-private-icon-accent: var(--color-primary);
+}
+
+.ax-icon--accent-secondary {
+  --ax-private-icon-accent: var(--color-secondary);
+}
+
+.ax-icon--accent-success {
+  --ax-private-icon-accent: var(--color-success);
+}
+
+.ax-icon--accent-warning {
+  --ax-private-icon-accent: var(--color-warning);
+}
+
+.ax-icon--accent-danger {
+  --ax-private-icon-accent: var(--color-error);
+}
+
+.ax-icon--accent-info {
+  --ax-private-icon-accent: var(--color-info);
+}

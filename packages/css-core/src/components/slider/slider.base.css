@@ -1,0 +1,161 @@
+/* ==========================================================================
+   COMPONENT: Slider Base
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting selectors (&).
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties (RHS variables).
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-slider                     → Root container (flexbox)
+     .ax-slider__header           → Label and value header (flexbox)
+       .ax-slider__label          → Text label
+       .ax-slider__value          → Value text display
+     .ax-slider__control-wrapper  → Slider touch interactive area
+       .ax-slider__track          → Background track line
+       .ax-slider__fill           → Active progress background fill
+       .ax-slider__thumb          → Interactive handle thumb
+       .ax-slider__tooltip        → Absolute hover details indicator
+       .ax-slider__input          → Native range input layer
+     .ax-slider__footer           → Hint & validation error slots
+       .ax-slider__hint           → Description text
+       .ax-slider__error          → Error message
+ ───────────────────────────────────────────── */
+
+.ax-slider {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-family-base);
+  opacity: var(--ax-slider-opacity);
+}
+
+.ax-slider__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ax-slider__label {
+  font-size: var(--ax-slider-label-font);
+  font-weight: var(--ax-slider-label-weight);
+  color: var(--ax-slider-color-label);
+}
+
+.ax-slider__value {
+  font-family: var(--font-family-mono);
+  font-size: var(--ax-slider-value-font);
+  font-weight: var(--font-weight-medium);
+  color: var(--ax-slider-color-value);
+}
+
+.ax-slider__control-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--ax-slider-thumb-size);
+  cursor: pointer;
+  min-height: var(--ax-slider-touch-target);
+}
+
+.ax-slider__track {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--ax-slider-track-height);
+  background-color: var(--ax-slider-color-track);
+  border-radius: var(--ax-slider-radius);
+  z-index: var(--z-base, 1);
+  transition: background-color var(--ax-slider-transition-duration) var(--ax-slider-transition-timing);
+}
+
+.ax-slider__fill {
+  position: absolute;
+  left: 0;
+  height: var(--ax-slider-track-height);
+  background-color: var(--ax-slider-color-fill);
+  border-radius: var(--ax-slider-radius) 0 0 var(--ax-slider-radius);
+  z-index: var(--z-flat, 2);
+}
+
+.ax-slider__thumb {
+  position: absolute;
+  width: var(--ax-slider-thumb-size);
+  height: var(--ax-slider-thumb-size);
+  background-color: var(--ax-slider-color-thumb-bg);
+  border: var(--border-thick, 2px) solid var(--ax-slider-color-thumb-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--ax-slider-thumb-shadow);
+  transform: translateX(-50%) scale(var(--ax-slider-thumb-scale));
+  transition:
+    box-shadow var(--ax-slider-transition-duration) var(--ax-slider-transition-timing),
+    transform var(--ax-slider-transition-duration) var(--ax-slider-transition-timing-thumb);
+  pointer-events: none;
+  z-index: var(--z-elevated, 3);
+}
+
+/* Touch targets hit-area pattern expansion - Rule 15 Compliant */
+.ax-slider__thumb::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ax-slider-touch-target);
+  height: var(--ax-slider-touch-target);
+  transform: translate(-50%, -50%);
+}
+
+.ax-slider__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+  appearance: none;
+  z-index: var(--z-popover, 4);
+}
+
+.ax-slider__tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  z-index: var(--z-toast, 5);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-micro-data, 10px);
+  white-space: nowrap;
+  background-color: var(--color-inverse-surface, #303030);
+  color: var(--color-inverse-on-surface, #fff);
+  border-radius: var(--radius-default);
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--ax-slider-transition-duration) var(--ax-slider-transition-timing),
+    visibility var(--ax-slider-transition-duration) var(--ax-slider-transition-timing);
+}
+
+.ax-slider__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ax-slider__hint,
+.ax-slider__error {
+  font-size: var(--ax-slider-helper-font);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-label-md, 1.2);
+}
+
+.ax-slider__hint {
+  color: var(--ax-slider-color-hint);
+}
+
+.ax-slider__error {
+  color: var(--ax-slider-color-error);
+  font-weight: var(--font-weight-medium);
+}

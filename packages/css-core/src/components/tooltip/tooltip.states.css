@@ -1,0 +1,38 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Runtime Logic States and Programmatic Overrides
+   Prefix: .is-
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* Programmatic / React Triggered Opened State */
+.ax-tooltip:where(.is-opened) {
+  visibility: visible;
+
+  --ax-private-tooltip-opacity: 1;
+  --ax-private-tooltip-scale: 1;
+}
+
+/* Reset positional translational drift offsets in opened state */
+.ax-tooltip--top:where(.is-opened) {
+  --ax-private-tooltip-translate-y: 0;
+}
+
+.ax-tooltip--bottom:where(.is-opened) {
+  --ax-private-tooltip-translate-y: 0;
+}
+
+.ax-tooltip--leading:where(.is-opened) {
+  --ax-private-tooltip-translate-x: 0;
+}
+
+.ax-tooltip--trailing:where(.is-opened) {
+  --ax-private-tooltip-translate-x: 0;
+}
+
+/* Universal Disabled State Compatibility */
+.ax-tooltip:where(.is-disabled) {
+  opacity: var(--opacity-disabled, 0.38);
+  filter: grayscale(0.5);
+}

@@ -1,0 +1,12 @@
+/* =========================
+   COMPONENT: IconButton
+   ROLE: Composition entrypoint for the IconButton component.
+   Prefix: .ax-icon-btn
+   ========================= */
+
+@import url("./icon-button.tokens.css");
+@import url("./icon-button.base.css");
+@import url("./icon-button.layout.css");
+@import url("./icon-button.variants.css");
+@import url("./icon-button.interactions.css");
+@import url("./icon-button.states.css");

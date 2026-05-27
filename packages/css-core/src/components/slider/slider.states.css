@@ -1,0 +1,42 @@
+/* ==========================================================================
+   COMPONENT: Slider
+   TYPE: States
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Runtime state logic. No nesting.
+   Rule: Overrides MUST target Tier 1 LHS private variables (--ax-private-slider-*).
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   1. FOCUS STATES
+   ───────────────────────────────────────────── */
+
+/* Concentric Dual-Layered Focus Ring: thin neutral gap followed by soft accent glow */
+:where(.ax-slider:not(.is-disabled) .ax-slider__input):focus-visible~.ax-slider__thumb {
+  box-shadow: var(--ax-slider-thumb-focus-shadow);
+}
+
+/* ─────────────────────────────────────────────
+   2. RUNTIME AND VALIDATION STATES
+   ───────────────────────────────────────────── */
+
+/* Loading State */
+.ax-slider:where(.is-loading) {
+  --ax-private-slider-opacity: var(--opacity-muted, 0.7);
+
+  pointer-events: none;
+}
+
+/* Error / Validation State: Transitions all active colors to semantic error color */
+.ax-slider:where(.is-error) {
+  --ax-private-slider-color-fill: var(--color-error);
+  --ax-private-slider-color-label: var(--color-error);
+  --ax-private-slider-color-value: var(--color-error);
+  --ax-private-slider-color-hint: var(--color-error);
+  --ax-private-slider-color-thumb-border: var(--color-error);
+}
+
+/* Disabled State */
+.ax-slider:where(.is-disabled) {
+  --ax-private-slider-opacity: var(--opacity-disabled);
+}

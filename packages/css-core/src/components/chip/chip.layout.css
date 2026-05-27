@@ -1,0 +1,23 @@
+/* =========================
+   COMPONENT: Chip Layout
+   ROLE: Internal Positioning & Spacing.
+   Prefix: .ax-chip
+   -------------------------
+   Rule: Layout & Positioning isolation rules.
+   ========================= */
+
+/* --- Internal Components --- */
+
+.ax-chip__label {
+  line-height: 1;
+}
+
+.ax-chip__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ax-chip-icon-size);
+  height: var(--ax-chip-icon-size);
+  color: inherit;
+}

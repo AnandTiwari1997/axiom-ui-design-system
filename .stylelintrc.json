@@ -1,0 +1,86 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "plugins": ["stylelint-selector-bem-pattern", "stylelint-declaration-strict-value"],
+  "rules": {
+    "block-no-empty": true,
+    "no-descending-specificity": true,
+    "selector-max-id": 0,
+    "plugin/selector-bem-pattern": {
+      "preset": "bem",
+      "componentName": "^ax-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "componentSelectors": {
+        "initial": "^\\.ax-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9-]+)?$"
+      }
+    },
+    "selector-class-pattern": "^((ax__[a-z0-9-]+|ax-[a-z0-9]+(?:-[a-z0-9]+)*(?:__(?:[a-z0-9]+(?:-[a-z0-9]+)*))?(?:--(?:size-(sm|md|lg|xl)|variant-(default|outline|ghost)|accent-(primary|secondary|info|warning|success|danger)|error|checked|indeterminate|leading|trailing|top|bottom|loading|active|disabled|selected|opened|placeholder|read-only|interactive|status-(online|busy|away|offline)))?)|(l|u|type|animate|is|col|link|active|hover|surface|no|stack)-[a-z0-9-]+)$",
+    "selector-disallowed-list": ["\\.ax-.*__.*__.*", "\\.ax-.*--.*--.*"],
+    "selector-max-compound-selectors": 2,
+    "selector-max-specificity": "0,2,0",
+    "max-nesting-depth": 2,
+    "declaration-no-important": true,
+    "selector-max-universal": 1,
+    "property-no-vendor-prefix": true,
+    "value-no-vendor-prefix": true,
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["layer", "container", "supports", "media"]
+      }
+    ],
+    "length-zero-no-unit": true,
+    "unit-no-unknown": true,
+    "property-no-unknown": true,
+    "declaration-block-no-duplicate-properties": true,
+    "value-keyword-case": "lower",
+    "font-family-no-duplicate-names": true,
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color/",
+        "border-radius",
+        "z-index",
+        "font-size",
+        "/margin/",
+        "/padding/",
+        "/gap/",
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "font-family",
+        "font-weight",
+        "line-height",
+        "/duration/",
+        "/timing-function/",
+        "box-shadow",
+        "opacity"
+      ],
+      {
+        "ignoreValues": [
+          "transparent",
+          "inherit",
+          "currentColor",
+          0,
+          "none",
+          "auto",
+          "initial",
+          "revert",
+          "100%",
+          "50%",
+          "solid",
+          "flex",
+          "inline-flex",
+          "grid",
+          "block",
+          "inline-block",
+          "absolute",
+          "relative",
+          "fixed",
+          "sticky",
+          "center",
+          "inset"
+        ],
+        "message": "Stop! Use a Design Token (CSS Variable) instead of a hardcoded value for ${property}."
+      }
+    ]
+  }
+}

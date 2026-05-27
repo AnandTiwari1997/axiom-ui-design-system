@@ -1,0 +1,57 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: Layout Styles
+   -------------------------
+   Rule: Handle structural alignment and floating containers.
+   ========================= */
+
+/* --- Menu Wrapper --- */
+.ax-select__menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  width: 100%;
+  background-color: var(--ax-select-menu-bg);
+  border: var(--ax-select-border-width) solid var(--ax-select-border-color);
+  border-radius: var(--ax-select-menu-radius);
+  box-shadow: var(--ax-select-menu-shadow);
+  z-index: var(--ax-select-menu-z-index);
+  max-height: 256px;
+  overflow-y: auto;
+
+  /* Initial hidden state for transition base */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--ax-select-transition-duration) var(--ax-select-transition-timing),
+    transform var(--ax-select-transition-duration) var(--ax-select-transition-timing),
+    visibility var(--ax-select-transition-duration) var(--ax-select-transition-timing);
+}
+
+/* --- Options Layout --- */
+.ax-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--ax-select-height);
+  padding: 0 var(--ax-select-px);
+  gap: var(--ax-select-gap);
+  color: var(--ax-select-value-color);
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color var(--ax-select-transition-duration) var(--ax-select-transition-timing);
+}
+
+/* --- Option Checkmark --- */
+.ax-select__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ax-select-icon-size);
+  height: var(--ax-select-icon-size);
+  color: var(--ax-select-accent);
+  opacity: 0;
+  transition: opacity var(--ax-select-transition-duration) var(--ax-select-transition-timing);
+}

@@ -1,0 +1,86 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: Base Styles
+   -------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Shadow variables.
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-select                     → Root component (State provider)
+     .ax-select__label            → Field label (Semantic Hook)
+     .ax-select__field            → Relative field anchor area
+       .ax-select__trigger        → Visible trigger box (flexbox)
+         .ax-select__value        → Current selection text
+             .ax-select__icon     → Chevron SVG dropdown indicator
+       .ax-select__menu           → Absolute dropdown list container
+         .ax-select__option       → Dropdown single option (flexbox)
+           .ax-select__check      → Option selected checkmark SVG
+     .ax-select__hint             → Helper text
+     .ax-select__error            → Error validation slot
+───────────────────────────────────────────── */
+
+/* --- Root Container --- */
+.ax-select {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  opacity: var(--ax-select-opacity);
+}
+
+/* --- Field Area --- */
+.ax-select__field {
+  position: relative;
+  width: 100%;
+}
+
+/* --- Trigger Area --- */
+.ax-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--ax-select-height);
+  padding: 0 var(--ax-select-px);
+  gap: var(--ax-select-gap);
+  background-color: var(--ax-select-bg);
+  border: var(--ax-select-border-width) solid var(--ax-select-border-color);
+  border-radius: var(--ax-select-radius);
+  box-shadow: var(--ax-select-shadow);
+  cursor: pointer;
+  transition: all var(--ax-select-transition-duration) var(--ax-select-transition-timing);
+  user-select: none;
+  position: relative;
+  outline: none;
+}
+
+/* --- Value Container --- */
+.ax-select__value {
+  flex: 1;
+  font-family: var(--ax-select-font-family);
+  font-size: var(--ax-select-value-font-size);
+  color: var(--ax-select-value-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.ax-select__value.is-placeholder {
+  color: var(--ax-select-placeholder-color);
+}
+
+/* --- Icon (Chevron) --- */
+.ax-select__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ax-select-icon-size);
+  height: var(--ax-select-icon-size);
+  color: var(--ax-select-icon-color);
+  transition: transform var(--ax-select-transition-duration) var(--ax-select-transition-timing);
+  transform: rotate(var(--ax-select-rotation));
+  flex-shrink: 0;
+}

@@ -1,0 +1,97 @@
+/* =========================
+   COMPONENT: Interaction Engine
+   Prefix: .ax-fx-
+   -------------------------
+   Rule: Structural DNA & Keyframes.
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   [class^='ax-fx-'] (Root)
+     ├── ::after (Visual manifestation)
+───────────────────────────────────────────── */
+
+:where([class^="ax-fx-"]),
+:where([class*=" ax-fx-"]) {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size; /* Allow effects to query container size */
+}
+
+:where([class^="ax-fx-"])::after,
+:where([class*=" ax-fx-"])::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* --- Keyframes --- */
+
+@keyframes ax-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ax-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ax-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(calc(var(--space-1) * -1));
+  }
+
+  75% {
+    transform: translateX(var(--space-1));
+  }
+}
+
+@keyframes ax-bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(calc(var(--space-2) * -1));
+  }
+
+  60% {
+    transform: translateY(calc(var(--space-1) * -1));
+  }
+}
+
+@keyframes ax-glow {
+  0%,
+  100% {
+    opacity: var(--opacity-opaque);
+  }
+
+  50% {
+    opacity: var(--opacity-disabled);
+  }
+}

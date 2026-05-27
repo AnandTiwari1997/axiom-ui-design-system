@@ -1,0 +1,92 @@
+/* =========================
+   COMPONENT: Chip Variants
+   ROLE: Visual Modifiers (Sizes, Accents, Styles).
+   Prefix: .ax-chip
+   -------------------------
+   Rule: LHS Variable Flow (Rule 12).
+   ========================= */
+
+/* --- 1. Accent Variants (Color Sources) --- */
+
+/* These provide the raw color intent to the component */
+
+.ax-chip--accent-primary {
+  --ax-private-chip-accent: var(--color-primary);
+  --ax-private-chip-on-accent: var(--color-on-primary);
+}
+
+.ax-chip--accent-secondary {
+  --ax-private-chip-accent: var(--color-secondary);
+  --ax-private-chip-on-accent: var(--color-on-secondary);
+
+  /* Secondary has a semantic container in light.css */
+  --ax-private-chip-accent-container: var(--color-secondary-container);
+}
+
+.ax-chip--accent-success {
+  --ax-private-chip-accent: var(--color-success);
+  --ax-private-chip-on-accent: var(--color-on-success);
+}
+
+.ax-chip--accent-warning {
+  --ax-private-chip-accent: var(--color-warning);
+  --ax-private-chip-on-accent: var(--color-on-warning);
+}
+
+.ax-chip--accent-danger {
+  --ax-private-chip-accent: var(--color-error);
+  --ax-private-chip-on-accent: var(--color-on-error);
+
+  /* Error has a semantic light variant */
+  --ax-private-chip-accent-container: var(--color-error-light);
+}
+
+.ax-chip--accent-info {
+  --ax-private-chip-accent: var(--color-info);
+  --ax-private-chip-on-accent: var(--color-on-info);
+}
+
+/* --- 2. Visual Variants (Application Logic) --- */
+
+/* These decide HOW to use the accent colors */
+
+.ax-chip--variant-default {
+  --ax-private-chip-bg: var(--ax-chip-accent-container);
+  --ax-private-chip-color: var(--ax-chip-accent);
+  --ax-private-chip-border-color: var(--ax-chip-accent-border);
+}
+
+.ax-chip--variant-outline {
+  --ax-private-chip-bg: var(--color-transparent);
+  --ax-private-chip-color: var(--ax-chip-accent);
+  --ax-private-chip-border-color: var(--ax-chip-accent);
+}
+
+.ax-chip--variant-ghost {
+  --ax-private-chip-bg: var(--color-surface-container);
+  --ax-private-chip-color: var(--ax-chip-accent);
+  --ax-private-chip-border-color: var(--color-transparent);
+  --ax-private-chip-shadow: none;
+}
+
+/* --- 3. Size Variants --- */
+.ax-chip--size-sm {
+  --ax-private-chip-height: var(--comp-height-sm);
+  --ax-private-chip-font-size: var(--comp-font-size-sm);
+  --ax-private-chip-px: var(--comp-padding-sm);
+  --ax-private-chip-icon-size: var(--comp-icon-size-sm);
+}
+
+.ax-chip--size-md {
+  --ax-private-chip-height: var(--comp-height-md);
+  --ax-private-chip-font-size: var(--comp-font-size-md);
+  --ax-private-chip-px: var(--comp-padding-md);
+  --ax-private-chip-icon-size: var(--comp-icon-size-md);
+}
+
+.ax-chip--size-lg {
+  --ax-private-chip-height: var(--comp-height-lg);
+  --ax-private-chip-font-size: var(--comp-font-size-lg);
+  --ax-private-chip-px: var(--comp-padding-lg);
+  --ax-private-chip-icon-size: var(--comp-icon-size-lg);
+}

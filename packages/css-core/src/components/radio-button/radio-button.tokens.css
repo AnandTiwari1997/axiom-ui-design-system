@@ -1,0 +1,101 @@
+/* ==========================================================================
+   COMPONENT: RadioButton
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-radio
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-radio-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-radio-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+.ax-radio {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography */
+  --ax-private-radio-font-family: var(--font-family-base);
+  --ax-private-radio-font-size: var(--font-size-body-md);
+  --ax-private-radio-hint-font-size: var(--font-size-label-md);
+  --ax-private-radio-font-weight: var(--font-weight-medium);
+
+  /* Colors */
+  --ax-private-radio-accent: var(--color-primary);
+  --ax-private-radio-border-color: var(--color-outline);
+  --ax-private-radio-bg: var(--color-white);
+  --ax-private-radio-dot-color: var(--color-white);
+  --ax-private-radio-label-color: var(--color-on-surface);
+  --ax-private-radio-hint-color: var(--color-on-surface-variant);
+
+  /* Visual Effects */
+  --ax-private-radio-shadow: 0 0 0 0 transparent;
+  --ax-private-radio-dot-opacity: 0;
+  --ax-private-radio-dot-scale: 0.5;
+  --ax-private-radio-opacity: var(--opacity-opaque);
+
+  /* Dimensions */
+  --ax-private-radio-size: var(--comp-icon-size-md);
+  --ax-private-radio-inner-size: var(--space-2);
+
+  /* Spacing & Layout */
+  --ax-private-radio-gap: var(--space-3);
+  --ax-private-radio-content-gap: var(--space-1);
+  --ax-private-radio-hint-margin-top: calc(var(--space-1) * -1);
+  --ax-private-radio-control-margin-top: var(--border-thin);
+
+  /* Shape & Borders */
+  --ax-private-radio-radius: var(--radius-full);
+  --ax-private-radio-border-width: var(--comp-border-width);
+
+  /* Motion */
+  --ax-private-radio-transition-duration: var(--duration-fast);
+  --ax-private-radio-transition-timing: var(--ease-in-out);
+
+  /* State Configuration */
+  --ax-private-radio-checked-bg: var(--color-white);
+  --ax-private-radio-checked-dot-color: var(--ax-radio-accent);
+  --ax-private-radio-error-color: var(--color-error);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-radio-font-family: var(--radio-font-family, var(--ax-private-radio-font-family));
+  --ax-radio-font-size: var(--radio-font-size, var(--ax-private-radio-font-size));
+  --ax-radio-hint-font-size: var(--radio-hint-font-size, var(--ax-private-radio-hint-font-size));
+  --ax-radio-font-weight: var(--radio-font-weight, var(--ax-private-radio-font-weight));
+
+  /* Colors */
+  --ax-radio-accent: var(--radio-accent, var(--ax-private-radio-accent));
+  --ax-radio-border-color: var(--radio-border-color, var(--ax-private-radio-border-color));
+  --ax-radio-bg: var(--radio-bg, var(--ax-private-radio-bg));
+  --ax-radio-dot-color: var(--radio-dot-color, var(--ax-private-radio-dot-color));
+  --ax-radio-label-color: var(--radio-label-color, var(--ax-private-radio-label-color));
+  --ax-radio-hint-color: var(--radio-hint-color, var(--ax-private-radio-hint-color));
+
+  /* Visual Effects */
+  --ax-radio-shadow: var(--radio-shadow, var(--ax-private-radio-shadow));
+  --ax-radio-dot-opacity: var(--radio-dot-opacity, var(--ax-private-radio-dot-opacity));
+  --ax-radio-dot-scale: var(--radio-dot-scale, var(--ax-private-radio-dot-scale));
+  --ax-radio-opacity: var(--radio-opacity, var(--ax-private-radio-opacity));
+
+  /* Dimensions */
+  --ax-radio-size: var(--radio-size, var(--ax-private-radio-size));
+  --ax-radio-inner-size: var(--radio-inner-size, var(--ax-private-radio-inner-size));
+
+  /* Spacing & Layout */
+  --ax-radio-gap: var(--radio-gap, var(--ax-private-radio-gap));
+  --ax-radio-content-gap: var(--radio-content-gap, var(--ax-private-radio-content-gap));
+  --ax-radio-hint-margin-top: var(--radio-hint-margin-top, var(--ax-private-radio-hint-margin-top));
+  --ax-radio-control-margin-top: var(--radio-control-margin-top, var(--ax-private-radio-control-margin-top));
+
+  /* Shape & Borders */
+  --ax-radio-radius: var(--radio-radius, var(--ax-private-radio-radius));
+  --ax-radio-border-width: var(--radio-border-width, var(--ax-private-radio-border-width));
+
+  /* Motion */
+  --ax-radio-transition-duration: var(--radio-transition-duration, var(--ax-private-radio-transition-duration));
+  --ax-radio-transition-timing: var(--radio-transition-timing, var(--ax-private-radio-transition-timing));
+
+  /* State Configuration Overrides */
+  --ax-radio-checked-bg: var(--radio-checked-bg, var(--ax-private-radio-checked-bg));
+  --ax-radio-checked-dot-color: var(--radio-checked-dot-color, var(--ax-private-radio-checked-dot-color));
+  --ax-radio-error-color: var(--radio-error-color, var(--ax-private-radio-error-color));
+}

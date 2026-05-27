@@ -1,0 +1,66 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Layout & Structural Coordinates
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Enforce complete coordinate models.
+   ========================================================================== */
+
+.ax-switch,
+.ax-switch *,
+.ax-switch *::before,
+.ax-switch *::after {
+  box-sizing: border-box;
+}
+
+.ax-switch {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ax-switch-gap);
+  position: relative;
+}
+
+.ax-switch__input {
+  position: absolute;
+}
+
+.ax-switch__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: calc(var(--ax-switch-border-width) * 1.5);
+
+  /* Alignment nudge */
+}
+
+/* Touch targets hit-area pattern expansion */
+.ax-switch__container::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  min-width: var(--ax-switch-touch-target);
+  min-height: var(--ax-switch-touch-target);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.ax-switch__track {
+  position: absolute;
+  inset: 0;
+}
+
+.ax-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  will-change: transform;
+}
+
+.ax-switch__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ax-switch-content-gap);
+}

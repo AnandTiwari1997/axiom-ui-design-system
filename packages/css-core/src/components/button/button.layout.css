@@ -1,0 +1,46 @@
+/* =========================
+   COMPONENT: Button Layout
+   ROLE: Manages the structural positioning, dimensions, and touch-target hit areas.
+   -------------------------
+   Rule: Internal Positioning.
+   ========================= */
+
+.ax-btn {
+  height: var(--ax-btn-height);
+  padding-inline: var(--ax-btn-px);
+  width: auto;
+  gap: var(--ax-btn-gap);
+
+  /* Container Query Support */
+
+  /* container-type: inline-size; */
+}
+
+/* 
+   The 44px Touch Target Rule (Blueprint Section 11.3)
+   Using pseudo-element to expand hit-area without changing visual height.
+*/
+.ax-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  min-height: var(--ax-btn-touch-target);
+  min-width: var(--ax-btn-touch-target);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+
+  /* Ensures the hit-area is clickable */
+  z-index: 1;
+
+  /* Above the background, but below content if needed */
+}
+
+.ax-btn__content {
+  position: relative;
+  z-index: 2;
+
+  /* Content must be above the hit-area expander */
+}

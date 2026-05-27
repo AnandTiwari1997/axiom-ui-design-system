@@ -1,0 +1,34 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Transitions, Native Hover/Focus Triggers, and Reduced Motion
+   Prefix: .ax-tooltip
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* --- Media Queries: Respect User Motion Preferences --- */
+@media (prefers-reduced-motion: reduce) {
+  .ax-tooltip {
+    --ax-private-tooltip-scale: 1;
+    --ax-private-tooltip-transition-duration: 0.05s;
+
+    transition: opacity var(--ax-tooltip-transition-duration) linear;
+  }
+
+  /* Suppress layout drift translation transitions in reduced motion */
+  .ax-tooltip--top {
+    --ax-private-tooltip-translate-y: 0;
+  }
+
+  .ax-tooltip--bottom {
+    --ax-private-tooltip-translate-y: 0;
+  }
+
+  .ax-tooltip--leading {
+    --ax-private-tooltip-translate-x: 0;
+  }
+
+  .ax-tooltip--trailing {
+    --ax-private-tooltip-translate-x: 0;
+  }
+}

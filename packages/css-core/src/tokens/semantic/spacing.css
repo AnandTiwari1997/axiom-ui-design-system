@@ -1,0 +1,53 @@
+/* =========================
+   LAYER: Semantic Tokens
+   TYPE: Spacing & Layout
+   -------------------------
+   Rule: Bridge Primitives to Design Intent.
+   ========================= */
+
+:root {
+  /* Scale Mapping (The Standardized Scale) */
+  --space-0-5: var(--primitive-space-0-5);
+  --space-1: var(--primitive-space-1);
+  --space-2: var(--primitive-space-2);
+  --space-3: var(--primitive-space-3);
+  --space-4: var(--primitive-space-4);
+  --space-5: var(--primitive-space-5);
+  --space-6: var(--primitive-space-6);
+  --space-7: var(--primitive-space-7);
+  --space-8: var(--primitive-space-8);
+  --space-10: var(--primitive-space-10);
+  --space-12: var(--primitive-space-12);
+  --space-16: var(--primitive-space-16);
+  --space-18: var(--primitive-space-18);
+
+  /* Fluid Spacing Scale (Pattern 2) */
+
+  /* Fluid Spacing Scale (Pattern 2) - 100% Tokenized */
+  --space-fluid-1: clamp(var(--primitive-space-1), 0.5vw + var(--primitive-space-0-5), var(--primitive-space-1-5));
+  --space-fluid-2: clamp(var(--primitive-space-2), 1vw + var(--primitive-space-1-5), var(--primitive-space-3));
+  --space-fluid-3: clamp(var(--primitive-space-3), 1.5vw + var(--primitive-space-2), var(--primitive-space-4));
+  --space-fluid-4: clamp(var(--primitive-space-4), 2vw + var(--primitive-space-3), var(--primitive-space-6));
+  --space-fluid-6: clamp(var(--primitive-space-6), 3vw + var(--primitive-space-4), var(--primitive-space-8));
+  --space-fluid-8: clamp(var(--primitive-space-8), 4vw + var(--primitive-space-6), var(--primitive-space-12));
+  --space-fluid-10: clamp(var(--primitive-space-10), 5vw + var(--primitive-space-7), var(--primitive-space-16));
+
+  /* Layout Semantics */
+  --max-width-container: var(--primitive-dimension-max-container);
+  --max-width-content: var(--primitive-dimension-max-content);
+  --max-width-results: var(--primitive-dimension-max-results);
+  --grid-gutter: var(--space-6);
+  --grid-margin: clamp(var(--space-6), 4vw, var(--space-8));
+  --navbar-height: var(--primitive-dimension-navbar-height);
+
+  /* Stacking Order (Z-Index) */
+  --z-hide: var(--primitive-z-hide);
+  --z-base: var(--primitive-z-base);
+  --z-flat: var(--primitive-z-flat);
+  --z-elevated: var(--primitive-z-elevated);
+  --z-sticky: var(--primitive-z-sticky);
+  --z-overlay: var(--primitive-z-overlay);
+  --z-modal: var(--primitive-z-modal);
+  --z-popover: var(--primitive-z-popover);
+  --z-toast: var(--primitive-z-toast);
+}

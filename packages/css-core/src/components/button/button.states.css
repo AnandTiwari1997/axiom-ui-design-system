@@ -1,0 +1,13 @@
+/* =========================
+   COMPONENT: Button States
+   ROLE: Defines runtime logic states and visual feedback for interactive transitions.
+   -------------------------
+   Rule: Runtime Logic States.
+   ========================= */
+
+/* Loading State */
+.ax-btn:where(.is-loading) {
+  cursor: wait;
+  pointer-events: none;
+  opacity: var(--ax-btn-loading-opacity);
+}

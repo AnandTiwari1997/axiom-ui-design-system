@@ -1,0 +1,21 @@
+/* =========================
+   COMPONENT: Input States
+   ROLE: Component-local Logic States.
+   Prefix: .ax-input
+   -------------------------
+   Rule: Precedence (Disabled > Error).
+   ========================= */
+
+/* --- Error State --- */
+.ax-input:where(.is-error) {
+  --ax-private-input-border-color: var(--color-error);
+  --ax-private-input-shadow: inset 0 0 0 var(--ax-input-border-width) var(--color-error);
+}
+
+/* --- Read-Only State --- */
+.ax-input:where(.is-read-only) {
+  --ax-private-input-bg: var(--color-surface-container-low);
+  --ax-private-input-border-color: var(--color-outline-variant);
+
+  pointer-events: none;
+}

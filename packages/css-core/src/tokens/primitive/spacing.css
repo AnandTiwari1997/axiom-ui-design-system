@@ -1,0 +1,52 @@
+/* =========================
+   LAYER: Primitive Tokens
+   TYPE: Spacing
+   -------------------------
+   Rule: Raw absolute values only. No design intent.
+   ========================= */
+
+:root {
+  --primitive-space-0-5: 2px;
+  --primitive-space-1: 4px;
+  --primitive-space-1-5: 6px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-5: 20px;
+  --primitive-space-6: 24px;
+  --primitive-space-7: 28px;
+  --primitive-space-8: 32px;
+  --primitive-space-10: 40px;
+  --primitive-space-12: 48px;
+  --primitive-space-14: 56px;
+  --primitive-space-16: 64px;
+  --primitive-space-18: 72px;
+  --primitive-space-20: 80px;
+
+  /* Viewport Range for Fluid Calculations */
+  --primitive-viewport-min: 320;
+  --primitive-viewport-max: 1440;
+
+  /* Dimensions */
+  --primitive-dimension-max-container: 1440px;
+  --primitive-dimension-max-content: 720px;
+  --primitive-dimension-max-results: 840px;
+  --primitive-dimension-navbar-height: 64px;
+
+  /* Breakpoints */
+  --primitive-breakpoint-sm: 640px;
+  --primitive-breakpoint-md: 768px;
+  --primitive-breakpoint-lg: 1024px;
+  --primitive-breakpoint-xl: 1280px;
+
+  /* Stacking Order (Z-Index) */
+  --primitive-z-hide: -1;
+  --primitive-z-base: 0;
+  --primitive-z-flat: 1;
+  --primitive-z-elevated: 10;
+  --primitive-z-sticky: 100;
+  --primitive-z-overlay: 200;
+  --primitive-z-modal: 300;
+  --primitive-z-popover: 400;
+  --primitive-z-toast: 500;
+}

@@ -1,0 +1,10 @@
+/* =========================
+   COMPONENT: Icon States
+   ROLE: Structural changes based on parent state.
+   ========================= */
+
+/* State: Inherited Disabled */
+.ax-icon:where(.is-disabled) {
+  opacity: var(--opacity-disabled);
+  filter: grayscale(1);
+}

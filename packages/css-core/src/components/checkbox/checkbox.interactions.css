@@ -1,0 +1,37 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Reactive Interaction States (Hover & Focus)
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Rule 13 (Reactive Logic) + Centralized Tokens.
+   Rule: Precedence Gates - Apply to Tier 1 LHS private variables.
+   ========================================================================== */
+
+/* --- Hover State --- */
+@media (hover: hover) {
+  /* Default Hover */
+  .ax-checkbox:where(:not(.is-disabled, .is-error, .is-checked):hover):where(:not(:has(.ax-checkbox__input:checked))) {
+    --ax-private-checkbox-border-color: var(--color-outline);
+    --ax-private-checkbox-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--color-outline), transparent 92%);
+  }
+
+  /* Checked/Indeterminate Hover */
+  .ax-checkbox:where(:not(.is-disabled, .is-error):hover).is-checked,
+  .ax-checkbox:where(:not(.is-disabled, .is-error):hover):where(:has(.ax-checkbox__input:checked)),
+  .ax-checkbox:where(:not(.is-disabled, .is-error):hover).is-indeterminate {
+    --ax-private-checkbox-border-color: var(--ax-checkbox-accent);
+    --ax-private-checkbox-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--ax-checkbox-accent), transparent 92%);
+  }
+
+  /* Error Hover */
+  .ax-checkbox:where(:not(.is-disabled).is-error:hover) {
+    --ax-private-checkbox-border-color: var(--ax-checkbox-error-color);
+    --ax-private-checkbox-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--ax-checkbox-error-color), transparent 92%);
+  }
+}
+
+/* --- Focus State --- */
+.ax-checkbox:where(:has(.ax-checkbox__input:focus-visible)) {
+  --ax-private-checkbox-border-color: var(--ax-checkbox-accent);
+  --ax-private-checkbox-shadow: 0 0 0 var(--border-thick, 2px) var(--color-white), 0 0 0 var(--space-1) var(--ax-checkbox-accent);
+}

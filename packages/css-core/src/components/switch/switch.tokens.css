@@ -1,0 +1,115 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-switch-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-switch-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+.ax-switch {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography */
+  --ax-private-switch-font-family: var(--font-family-base);
+  --ax-private-switch-font-size: var(--font-size-body-md);
+  --ax-private-switch-hint-font-size: var(--font-size-label-md);
+  --ax-private-switch-font-weight: var(--font-weight-medium);
+
+  /* Colors */
+  --ax-private-switch-accent: var(--color-primary);
+  --ax-private-switch-border-color: var(--color-outline-variant);
+  --ax-private-switch-bg: var(--color-surface-variant);
+  --ax-private-switch-thumb-bg: var(--color-white);
+  --ax-private-switch-label-color: var(--color-on-surface);
+  --ax-private-switch-hint-color: var(--color-on-surface-variant);
+
+  /* Visual Effects */
+  --ax-private-switch-shadow: 0 0 0 0 transparent;
+  --ax-private-switch-thumb-scale: 1;
+  --ax-private-switch-thumb-shadow: var(--shadow-l1);
+  --ax-private-switch-opacity: var(--opacity-opaque);
+
+  /* Dimensions */
+  --ax-private-switch-thumb-size: var(--space-4);
+
+  /* 16px */
+  --ax-private-switch-padding: var(--space-0-5);
+
+  /* 2px */
+  --ax-private-switch-width: calc(var(--ax-private-switch-thumb-size) * 2 + var(--ax-private-switch-padding) * 2);
+
+  /* 36px */
+  --ax-private-switch-height: calc(var(--ax-private-switch-thumb-size) + var(--ax-private-switch-padding) * 2);
+
+  /* 20px */
+  --ax-private-switch-translate: var(--ax-private-switch-padding);
+  --ax-private-switch-touch-target: var(--size-touch-target, 44px);
+
+  /* Spacing & Layout */
+  --ax-private-switch-gap: var(--space-3);
+  --ax-private-switch-content-gap: var(--space-1);
+  --ax-private-switch-hint-margin-top: calc(var(--space-1) * -1);
+
+  /* Shape & Borders */
+  --ax-private-switch-radius: var(--radius-default);
+  --ax-private-switch-border-width: var(--border-thin);
+
+  /* Motion */
+  --ax-private-switch-transition-duration: var(--duration-fast);
+  --ax-private-switch-transition-timing: var(--ease-in-out);
+  --ax-private-switch-transition-timing-thumb: var(--ease-out-expo);
+
+  /* State Configuration */
+  --ax-private-switch-checked-bg: var(--ax-switch-accent);
+  --ax-private-switch-error-color: var(--color-error);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-switch-font-family: var(--switch-font-family, var(--ax-private-switch-font-family));
+  --ax-switch-font-size: var(--switch-font-size, var(--ax-private-switch-font-size));
+  --ax-switch-hint-font-size: var(--switch-hint-font-size, var(--ax-private-switch-hint-font-size));
+  --ax-switch-font-weight: var(--switch-font-weight, var(--ax-private-switch-font-weight));
+
+  /* Colors */
+  --ax-switch-accent: var(--switch-accent, var(--ax-private-switch-accent));
+  --ax-switch-border-color: var(--switch-border-color, var(--ax-private-switch-border-color));
+  --ax-switch-bg: var(--switch-bg, var(--ax-private-switch-bg));
+  --ax-switch-thumb-bg: var(--switch-thumb-bg, var(--ax-private-switch-thumb-bg));
+  --ax-switch-label-color: var(--switch-label-color, var(--ax-private-switch-label-color));
+  --ax-switch-hint-color: var(--switch-hint-color, var(--ax-private-switch-hint-color));
+
+  /* Visual Effects */
+  --ax-switch-shadow: var(--switch-shadow, var(--ax-private-switch-shadow));
+  --ax-switch-thumb-scale: var(--switch-thumb-scale, var(--ax-private-switch-thumb-scale));
+  --ax-switch-thumb-shadow: var(--switch-thumb-shadow, var(--ax-private-switch-thumb-shadow));
+  --ax-switch-opacity: var(--switch-opacity, var(--ax-private-switch-opacity));
+
+  /* Dimensions */
+  --ax-switch-thumb-size: var(--switch-thumb-size, var(--ax-private-switch-thumb-size));
+  --ax-switch-padding: var(--switch-padding, var(--ax-private-switch-padding));
+  --ax-switch-width: var(--switch-width, var(--ax-private-switch-width));
+  --ax-switch-height: var(--switch-height, var(--ax-private-switch-height));
+  --ax-switch-translate: var(--switch-translate, var(--ax-private-switch-translate));
+  --ax-switch-touch-target: var(--switch-touch-target, var(--ax-private-switch-touch-target));
+
+  /* Spacing & Layout */
+  --ax-switch-gap: var(--switch-gap, var(--ax-private-switch-gap));
+  --ax-switch-content-gap: var(--switch-content-gap, var(--ax-private-switch-content-gap));
+  --ax-switch-hint-margin-top: var(--switch-hint-margin-top, var(--ax-private-switch-hint-margin-top));
+
+  /* Shape & Borders */
+  --ax-switch-radius: var(--switch-radius, var(--ax-private-switch-radius));
+  --ax-switch-border-width: var(--switch-border-width, var(--ax-private-switch-border-width));
+
+  /* Motion */
+  --ax-switch-transition-duration: var(--switch-transition-duration, var(--ax-private-switch-transition-duration));
+  --ax-switch-transition-timing: var(--switch-transition-timing, var(--ax-private-switch-transition-timing));
+  --ax-switch-transition-timing-thumb: var(--switch-transition-timing-thumb, var(--ax-private-switch-transition-timing-thumb));
+
+  /* State Configuration Overrides */
+  --ax-switch-checked-bg: var(--switch-checked-bg, var(--ax-private-switch-checked-bg));
+  --ax-switch-error-color: var(--switch-error-color, var(--ax-private-switch-error-color));
+}

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Visual & Size Variants
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Only modify Tier 1 (--ax-private-checkbox-*) variables.
+   ========================================================================== */
+
+/* --- Size Variants --- */
+.ax-checkbox--size-sm {
+  --ax-private-checkbox-size: var(--comp-icon-size-sm);
+  --ax-private-checkbox-icon-size: var(--comp-icon-size-sm);
+  --ax-private-checkbox-font-size: var(--font-size-label-sm);
+  --ax-private-checkbox-hint-font-size: var(--font-size-micro-data);
+}
+
+.ax-checkbox--size-md {
+  --ax-private-checkbox-size: var(--comp-icon-size-md);
+  --ax-private-checkbox-icon-size: var(--comp-icon-size-md);
+  --ax-private-checkbox-font-size: var(--font-size-body-md);
+  --ax-private-checkbox-hint-font-size: var(--font-size-label-md);
+}
+
+.ax-checkbox--size-lg {
+  --ax-private-checkbox-size: var(--comp-icon-size-lg);
+  --ax-private-checkbox-icon-size: var(--comp-icon-size-lg);
+  --ax-private-checkbox-font-size: var(--font-size-body-lg);
+  --ax-private-checkbox-hint-font-size: var(--font-size-body-md);
+}
+
+/* --- Visual Variants (API Parity) --- */
+.ax-checkbox--variant-default {
+  --ax-private-checkbox-checked-bg: var(--ax-checkbox-accent);
+  --ax-private-checkbox-checked-icon-color: var(--color-white);
+}
+
+.ax-checkbox--variant-outline {
+  --ax-private-checkbox-checked-bg: transparent;
+  --ax-private-checkbox-checked-icon-color: var(--ax-checkbox-accent);
+}
+
+/* --- Accent Variants --- */
+.ax-checkbox--accent-primary {
+  --ax-private-checkbox-accent: var(--color-primary);
+}
+
+.ax-checkbox--accent-secondary {
+  --ax-private-checkbox-accent: var(--color-secondary);
+}
+
+.ax-checkbox--accent-success {
+  --ax-private-checkbox-accent: var(--color-success);
+}
+
+.ax-checkbox--accent-warning {
+  --ax-private-checkbox-accent: var(--color-warning);
+}
+
+.ax-checkbox--accent-danger {
+  --ax-private-checkbox-accent: var(--color-error);
+}
+
+.ax-checkbox--accent-info {
+  --ax-private-checkbox-accent: var(--color-info);
+}

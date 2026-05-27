@@ -1,0 +1,62 @@
+/* =========================
+   COMPONENT: Input Base
+   ROLE: Structural DNA & Base Appearance.
+   Prefix: .ax-input
+   -------------------------
+   Rule: Consume ONLY Tier 2 Gates (--ax-input-*).
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-input                      → Root component (State provider)
+     .ax-input__label             → Field label (Semantic Hook)
+     .ax-input__container         → Visual field box (Border/BG)
+       .ax-input__icon--leading   → Prefix icon slot
+       .ax-input__field           → Native input element
+       .ax-input__icon--trailing  → Suffix icon slot
+     .ax-input__hint              → Helper text
+     .ax-input__error             → Error message
+ ───────────────────────────────────────────── */
+
+.ax-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--ax-input-font-family);
+}
+
+.ax-input__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--ax-input-bg);
+  border: var(--ax-input-border-width) solid var(--ax-input-border-color);
+  border-radius: var(--ax-input-radius);
+  box-shadow: var(--ax-input-shadow);
+  transition: all var(--ax-input-transition-duration) var(--ax-input-transition-timing);
+}
+
+.ax-input__field {
+  flex: 1;
+  width: 100%;
+  height: calc(var(--ax-input-height) - (var(--ax-input-border-width) * 2));
+  padding-inline: var(--ax-input-px);
+  font-family: var(--ax-input-font-family);
+  font-size: var(--ax-input-font-size);
+  color: var(--ax-input-field-color);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.ax-input__field::placeholder {
+  color: var(--ax-input-placeholder-color);
+}
+
+.ax-input__icon,
+.ax-input__icon--leading,
+.ax-input__icon--trailing {
+  color: var(--ax-input-icon-color);
+  transition: color var(--ax-input-transition-duration) var(--ax-input-transition-timing);
+}

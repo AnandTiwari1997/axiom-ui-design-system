@@ -1,0 +1,69 @@
+/* =========================
+   COMPONENT: Interaction Engine
+   Prefix: .ax-fx-
+   -------------------------
+   Rule: Effect Visual Modifiers.
+   ========================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   [class^='ax-fx-'] (Root)
+     ├── ::after (Visual manifestation)
+───────────────────────────────────────────── */
+
+/* --- Scale --- */
+:where(.ax-fx-scale) {
+  transition: transform var(--duration-fast) var(--ease-in-out);
+}
+
+/* --- Ripple Center --- */
+:where(.ax-fx-ripple-center) {
+  overflow: hidden;
+}
+
+:where(.ax-fx-ripple-center)::after {
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: color-mix(in srgb, currentcolor, transparent 80%);
+  border-radius: var(--radius-full);
+  transform: translate(-50%, -50%) scale(0);
+  transition:
+    transform var(--duration-slow) var(--ease-out-expo),
+    opacity var(--duration-slow) var(--ease-out-expo);
+  opacity: 0;
+}
+
+:where(.ax-fx-ripple-center:active)::after {
+  transform: translate(-50%, -50%) scale(40);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* --- Pulse Wave --- */
+:where(.ax-fx-pulse-wave)::after {
+  box-shadow: var(--ax-fx-pulse-shadow);
+}
+
+/* --- Pulse Line --- */
+:where(.ax-fx-pulse-line)::after {
+  box-shadow: var(--ax-fx-pulse-line-shadow);
+}
+
+/* --- Animations --- */
+:where(.ax-fx-spin) {
+  animation: ax-spin var(--duration-slow) linear infinite;
+}
+
+:where(.ax-fx-shake) {
+  animation: ax-shake var(--duration-base) linear infinite;
+}
+
+:where(.ax-fx-bounce) {
+  animation: ax-bounce 2s var(--ease-in-out) infinite;
+}
+
+:where(.ax-fx-glow) {
+  animation: ax-glow 1.5s var(--ease-in-out) infinite;
+}

@@ -1,0 +1,62 @@
+/* =========================
+   COMPONENT: Input Variants
+   ROLE: Visual Modifiers (Sizes, Accents, Styles).
+   Prefix: .ax-input
+   -------------------------
+   Rule: Modifiers (LHS) only.
+   ========================= */
+
+/* --- Size Variants --- */
+.ax-input--size-sm {
+  --ax-private-input-height: var(--comp-height-sm);
+  --ax-private-input-font-size: var(--comp-font-size-sm);
+  --ax-private-input-px: var(--comp-padding-sm);
+}
+
+.ax-input--size-md {
+  --ax-private-input-height: var(--comp-height-md);
+  --ax-private-input-font-size: var(--comp-font-size-md);
+  --ax-private-input-px: var(--comp-padding-md);
+}
+
+.ax-input--size-lg {
+  --ax-private-input-height: var(--comp-height-lg);
+  --ax-private-input-font-size: var(--comp-font-size-lg);
+  --ax-private-input-px: var(--comp-padding-lg);
+}
+
+/* --- Visual Variants --- */
+.ax-input--variant-default {
+  --ax-private-input-base-bg: var(--color-surface);
+  --ax-private-input-border-color: var(--color-outline-variant);
+}
+
+.ax-input--variant-ghost {
+  --ax-private-input-base-bg: var(--color-surface-container);
+  --ax-private-input-border-color: var(--color-transparent);
+}
+
+/* --- Accent Variants --- */
+.ax-input--accent-primary {
+  --ax-private-input-accent: var(--color-primary);
+}
+
+.ax-input--accent-secondary {
+  --ax-private-input-accent: var(--color-secondary);
+}
+
+.ax-input--accent-info {
+  --ax-private-input-accent: var(--color-info);
+}
+
+.ax-input--accent-warning {
+  --ax-private-input-accent: var(--color-warning);
+}
+
+.ax-input--accent-success {
+  --ax-private-input-accent: var(--color-success);
+}
+
+.ax-input--accent-danger {
+  --ax-private-input-accent: var(--color-error);
+}

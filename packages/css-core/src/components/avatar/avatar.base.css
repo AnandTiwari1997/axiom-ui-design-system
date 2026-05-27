@@ -1,0 +1,58 @@
+/* ==========================================================================
+   COMPONENT: Avatar
+   ROLE: Structural base layout and anatomy
+   Prefix: .ax-avatar
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-avatar                   → Root container (flexbox)
+     .ax-avatar__image          → User portrait
+     .ax-avatar__initials       → Fallback text
+     .ax-avatar__badge          → Status indicator
+───────────────────────────────────────────── */
+
+.ax-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ax-avatar-size);
+  height: var(--ax-avatar-size);
+  background-color: var(--ax-avatar-bg);
+  color: var(--ax-avatar-color);
+  border-radius: var(--ax-avatar-radius);
+  border: var(--ax-avatar-border-width) var(--ax-avatar-border-style) var(--ax-avatar-border-color);
+  user-select: none;
+  font-family: var(--ax-avatar-font-family);
+  box-sizing: border-box;
+  opacity: var(--ax-avatar-opacity);
+}
+
+.ax-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.ax-avatar__initials {
+  font-size: var(--ax-avatar-font-size);
+  font-weight: var(--font-weight-medium, 500);
+  text-transform: uppercase;
+  line-height: var(--leading-none, 1);
+}
+
+.ax-avatar__badge {
+  position: absolute;
+  bottom: calc(var(--ax-avatar-border-width) * -1);
+  right: calc(var(--ax-avatar-border-width) * -1);
+  width: var(--ax-avatar-badge-size);
+  height: var(--ax-avatar-badge-size);
+  background-color: var(--ax-avatar-badge-bg);
+  border: var(--ax-avatar-border-width) solid var(--ax-avatar-badge-border-color);
+  border-radius: var(--radius-full, 50%);
+  z-index: var(--z-flat, 1);
+}

@@ -6,6 +6,10 @@
       <excludeFolder url="file://$MODULE_DIR$/build" />
       <excludeFolder url="file://$MODULE_DIR$/temp" />
       <excludeFolder url="file://$MODULE_DIR$/tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/.continue" />
+      <excludeFolder url="file://$MODULE_DIR$/.continue/prompts" />
+      <excludeFolder url="file://$MODULE_DIR$/.continue/skills" />
+      <excludeFolder url="file://$MODULE_DIR$/.opencode" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -1,0 +1,13 @@
+/* =========================
+   COMPONENT: interaction Tokens
+   Prefix: --ax-interaction
+   -------------------------
+   Rule: Local Component Abstractions.
+   ========================= */
+
+:where(.ax-interaction) {
+  --ax-interaction-bg: var(--ax-interaction-bg, var(--color-surface));
+  --ax-interaction-color: var(--ax-interaction-color, var(--color-on-surface));
+  --ax-interaction-border: var(--ax-interaction-border, var(--color-outline));
+  --ax-interaction-radius: var(--ax-interaction-radius, var(--radius-md));
+}

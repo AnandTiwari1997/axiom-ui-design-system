@@ -1,0 +1,12 @@
+/* =========================
+   COMPONENT: interaction Layout
+   Prefix: .ax-interaction
+   -------------------------
+   Rule: Internal Positioning.
+   ========================= */
+
+:where(.ax-interaction) {
+  display: inline-flex;
+  position: relative;
+  box-sizing: border-box;
+}

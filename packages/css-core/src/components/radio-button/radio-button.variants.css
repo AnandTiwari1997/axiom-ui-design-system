@@ -1,0 +1,66 @@
+/* ==========================================================================
+   COMPONENT: RadioButton
+   ROLE: Visual & Size Variants
+   Prefix: .ax-radio
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Only modify Tier 1 (--ax-private-radio-*) variables.
+   ========================================================================== */
+
+/* --- Size Variants --- */
+.ax-radio--size-sm {
+  --ax-private-radio-size: var(--comp-icon-size-sm);
+  --ax-private-radio-inner-size: calc(var(--space-3) / 2);
+  --ax-private-radio-font-size: var(--font-size-label-md);
+  --ax-private-radio-hint-font-size: var(--font-size-micro-data);
+}
+
+.ax-radio--size-md {
+  --ax-private-radio-size: var(--comp-icon-size-md);
+  --ax-private-radio-inner-size: var(--space-2);
+  --ax-private-radio-font-size: var(--font-size-body-md);
+  --ax-private-radio-hint-font-size: var(--font-size-label-md);
+}
+
+.ax-radio--size-lg {
+  --ax-private-radio-size: var(--comp-icon-size-lg);
+  --ax-private-radio-inner-size: var(--space-3);
+  --ax-private-radio-font-size: var(--font-size-heading-sm);
+  --ax-private-radio-hint-font-size: var(--font-size-body-md);
+}
+
+/* --- Visual Variants (API Parity) --- */
+.ax-radio--variant-default {
+  --ax-private-radio-checked-bg: var(--color-white);
+  --ax-private-radio-checked-dot-color: var(--ax-radio-accent);
+}
+
+.ax-radio--variant-outline {
+  --ax-private-radio-checked-bg: var(--ax-radio-accent);
+  --ax-private-radio-checked-dot-color: var(--color-white);
+}
+
+/* --- Accent Variants --- */
+.ax-radio--accent-primary {
+  --ax-private-radio-accent: var(--color-primary);
+}
+
+.ax-radio--accent-secondary {
+  --ax-private-radio-accent: var(--color-secondary);
+}
+
+.ax-radio--accent-info {
+  --ax-private-radio-accent: var(--color-info);
+}
+
+.ax-radio--accent-warning {
+  --ax-private-radio-accent: var(--color-warning);
+}
+
+.ax-radio--accent-success {
+  --ax-private-radio-accent: var(--color-success);
+}
+
+.ax-radio--accent-danger {
+  --ax-private-radio-accent: var(--color-error);
+}

@@ -1,0 +1,96 @@
+/* =========================
+   LAYER: Primitive Tokens
+   TYPE: Colors
+   -------------------------
+   Rule: Raw absolute colors only. No design intent.
+   ========================= */
+
+:root {
+  /* Grayscale / Neutrals */
+  --primitive-color-white: #fff;
+  --primitive-color-black: #000;
+  --primitive-color-transparent: transparent;
+
+  /* Stone (Neutral) */
+  --primitive-color-stone-50: #fafaf9;
+  --primitive-color-stone-100: #f5f5f4;
+  --primitive-color-stone-200: #e7e5e4;
+  --primitive-color-stone-300: #d6d3d1;
+  --primitive-color-stone-400: #a8a29e;
+  --primitive-color-stone-500: #78716c;
+  --primitive-color-stone-600: #57534e;
+  --primitive-color-stone-700: #44403c;
+  --primitive-color-stone-800: #292524;
+  --primitive-color-stone-900: #1c1917;
+  --primitive-color-stone-950: #0c0a09;
+
+  /* Slate (Cool Neutrals) */
+  --primitive-color-slate-50: #f8fafc;
+  --primitive-color-slate-100: #f1f5f9;
+  --primitive-color-slate-200: #e2e8f0;
+  --primitive-color-slate-300: #cbd5e1;
+  --primitive-color-slate-400: #94a3b8;
+  --primitive-color-slate-500: #64748b;
+  --primitive-color-slate-600: #475569;
+  --primitive-color-slate-700: #334155;
+  --primitive-color-slate-800: #1e293b;
+  --primitive-color-slate-900: #0f172a;
+  --primitive-color-slate-950: #020617;
+
+  /* Blue (Primary) */
+  --primitive-color-blue-50: #eff6ff;
+  --primitive-color-blue-100: #dbeafe;
+  --primitive-color-blue-200: #bfdbfe;
+  --primitive-color-blue-300: #93c5fd;
+  --primitive-color-blue-400: #60a5fa;
+  --primitive-color-blue-500: #3b82f6;
+  --primitive-color-blue-600: #2563eb;
+  --primitive-color-blue-700: #1d4ed8;
+  --primitive-color-blue-800: #1e40af;
+  --primitive-color-blue-900: #1e3a8a;
+  --primitive-color-blue-950: #172554;
+
+  /* Indigo (Secondary) */
+  --primitive-color-indigo-50: #eef2ff;
+  --primitive-color-indigo-100: #e0e7ff;
+  --primitive-color-indigo-200: #c7d2fe;
+  --primitive-color-indigo-300: #a5b4fc;
+  --primitive-color-indigo-400: #818cf8;
+  --primitive-color-indigo-500: #6366f1;
+  --primitive-color-indigo-600: #4f46e5;
+  --primitive-color-indigo-700: #4338ca;
+  --primitive-color-indigo-800: #3730a3;
+  --primitive-color-indigo-900: #312e81;
+  --primitive-color-indigo-950: #1e1b4b;
+
+  /* Red (Error) */
+  --primitive-color-red-50: #fef2f2;
+  --primitive-color-red-100: #fee2e2;
+  --primitive-color-red-500: #ef4444;
+  --primitive-color-red-600: #dc2626;
+  --primitive-color-red-700: #b91c1c;
+
+  /* Green (Success) */
+  --primitive-color-green-50: #f0fdf4;
+  --primitive-color-green-500: #22c55e;
+  --primitive-color-green-600: #16a34a;
+
+  /* Amber (Warning) */
+  --primitive-color-amber-50: #fffbeb;
+  --primitive-color-amber-500: #f59e0b;
+  --primitive-color-amber-600: #d97706;
+
+  /* Cyan (Info) */
+  --primitive-color-cyan-50: #ecfeff;
+  --primitive-color-cyan-500: #06b6d4;
+  --primitive-color-cyan-600: #0891b2;
+
+  /* Opacity Scale */
+  --primitive-opacity-0: 0;
+  --primitive-opacity-10: 0.1;
+  --primitive-opacity-20: 0.2;
+  --primitive-opacity-38: 0.38;
+  --primitive-opacity-50: 0.5;
+  --primitive-opacity-80: 0.8;
+  --primitive-opacity-100: 1;
+}

@@ -1,0 +1,39 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: States
+   -------------------------
+   Rule 16: Use .base.modifier pattern (is-opened, is-error, is-disabled).
+   ========================= */
+
+/* --- Opened State --- */
+.ax-select:where(.is-opened) {
+  --ax-select-bg: var(--ax-select-base-bg);
+  --ax-private-select-rotation: 180deg;
+  --ax-select-border: var(--ax-select-accent);
+  --ax-select-shadow: inset 0 0 0 var(--comp-border-width) var(--ax-select-accent);
+  --ax-select-icon: var(--ax-select-accent);
+}
+
+.ax-select:where(.is-opened) .ax-select__menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  cursor: auto;
+}
+
+/* --- Error State --- */
+.ax-select:where(.is-error) {
+  --ax-private-select-accent: var(--color-error);
+  --ax-private-select-border-color: var(--color-error);
+  --ax-private-select-icon-color: var(--color-error);
+  --ax-private-select-shadow: inset 0 0 0 var(--comp-border-width) var(--color-error);
+}
+
+/* --- Selected Option State --- */
+.ax-select__option:where(.is-selected) {
+  --ax-private-select-value-color: var(--ax-select-accent);
+}
+
+.ax-select__option:where(.is-selected) .ax-select__check {
+  opacity: 1;
+}

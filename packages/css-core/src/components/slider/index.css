@@ -1,0 +1,21 @@
+/* =========================
+   COMPONENT: Slider
+   MODULE: Index (Entry Point)
+   -------------------------
+   Rule 280: Strict Import Cascade.
+   1. Tokens (Abstraction)
+   2. Base (Resets/Foundations)
+   3. Layout (Structure)
+   4. Variants (Modifiers)
+   5. Interactions (Hover/Focus)
+   6. States (Dynamic)
+   ========================= */
+
+@import url("./slider.tokens.css");
+@import url("./slider.base.css");
+@import url("./slider.layout.css");
+@import url("./slider.variants.css");
+@import url("./slider.interactions.css");
+@import url("./slider.states.css");
+
+

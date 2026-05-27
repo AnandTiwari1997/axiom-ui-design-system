@@ -1,0 +1,17 @@
+/* =========================
+   COMPONENT: interaction States
+   Prefix: .is-
+   -------------------------
+   Rule: Runtime Logic States.
+   ========================= */
+
+:where(.ax-interaction.is-loading) {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+:where(.ax-interaction.is-disabled) {
+  pointer-events: none;
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}

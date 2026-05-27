@@ -1,0 +1,52 @@
+/* =========================
+   LAYER: Theme Tokens
+   TYPE: Brand (Accent) Theme
+   -------------------------
+   Rule: Contextual Overrides.
+   Triggers: 
+   1. Explicit Attribute ([data-theme='brand'])
+   2. Explicit Class (.ax-theme-brand)
+   ========================= */
+
+[data-theme="brand"],
+.ax-theme-brand {
+  /* Surface System (Using a warm, luxury feel) */
+  --color-background: #0f172a;
+
+  /* Slate 900 */
+  --color-on-background: #f8fafc;
+
+  /* Slate 50 */
+  --color-surface: #1e293b;
+
+  /* Slate 800 */
+  --color-on-surface: #f8fafc;
+  --color-on-surface-variant: #94a3b8;
+
+  /* Slate 400 */
+  --color-surface-variant: #334155;
+
+  /* Slate 700 */
+
+  /* Hierarchy Containers */
+  --color-surface-container-lowest: #020617;
+
+  /* NEW: Slate 950 for deep Stage contrast */
+  --color-surface-container-low: #0f172a;
+  --color-surface-container: #1e293b;
+  --color-surface-container-high: #334155;
+  --color-surface-container-highest: #475569;
+
+  /* Brand Overrides (Vibrant Indigo/Violet) */
+  --color-primary: #818cf8;
+
+  /* Indigo 400 */
+  --color-primary-hover: #a5b4fc;
+
+  /* Indigo 300 */
+  --color-on-primary: #0f172a;
+
+  /* Structural */
+  --color-outline: #475569;
+  --color-outline-variant: #334155;
+}

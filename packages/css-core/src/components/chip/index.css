@@ -1,0 +1,14 @@
+/* =========================
+   COMPONENT: Chip Composition
+   ROLE: Composition entrypoint importing all modular files in correct cascade order.
+   Prefix: .ax-chip
+   -------------------------
+   Rule: Rule 280 (Strict Cascade Order).
+   ========================= */
+
+@import url("./chip.tokens.css");
+@import url("./chip.base.css");
+@import url("./chip.layout.css");
+@import url("./chip.variants.css");
+@import url("./chip.interactions.css");
+@import url("./chip.states.css");

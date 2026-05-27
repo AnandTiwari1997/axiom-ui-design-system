@@ -1,0 +1,31 @@
+/* ==========================================================================
+   COMPONENT: Icon Foundation
+   -------------------------
+   ROLE: Asset-agnostic foundation for all icon rendering modes.
+   Provides layout, sizing logic, and color token gating.
+   ========================================================================== */
+
+.ax-icon {
+  width: var(--ax-icon-size);
+  height: var(--ax-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  position: relative;
+  color: var(--ax-icon-accent);
+}
+
+/* --- THE PAYLOAD (Normalizer) --- */
+
+/* Target the internal SVG (direct or nested) */
+.ax-icon:where(svg) {
+  fill: var(--ax-icon-fill);
+  stroke: var(--ax-icon-stroke-color);
+  stroke-width: var(--ax-icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: all var(--motion-duration-standard) var(--motion-easing-standard);
+}

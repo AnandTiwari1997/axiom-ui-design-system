@@ -1,0 +1,27 @@
+/* =========================
+   LAYER: Primitive Tokens
+   TYPE: Elevation & Borders
+   -------------------------
+   Rule: Raw absolute values only. No design intent.
+   ========================= */
+
+:root {
+  /* Box Shadows */
+  --primitive-shadow-l1: 0 4px 12px rgb(50 50 53 / 4%);
+  --primitive-shadow-l2: 0 12px 32px rgb(50 50 53 / 6%);
+  --primitive-shadow-l3: 0 24px 48px rgb(50 50 53 / 10%);
+  --primitive-shadow-l4: 0 64px 128px rgb(50 50 53 / 12%);
+
+  /* Border Radius */
+  --primitive-radius-xs: 2px;
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 8px;
+  --primitive-radius-lg: 12px;
+  --primitive-radius-xl: 16px;
+  --primitive-radius-2xl: 24px;
+  --primitive-radius-full: 9999px;
+
+  /* Border Width */
+  --primitive-border-thin: 1px;
+  --primitive-border-thick: 2px;
+}

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   COMPONENT: Avatar
+   ROLE: Layout Sizing Modifiers and Positioning
+   Prefix: .ax-avatar
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* --- Size Modifiers --- */
+
+.ax-avatar--size-sm {
+  --ax-private-avatar-size: var(--space-6, 24px);
+  --ax-private-avatar-font-size: var(--font-size-micro-data, 10px);
+  --ax-private-avatar-badge-size: var(--space-1-5, 6px);
+}
+
+.ax-avatar--size-md {
+  --ax-private-avatar-size: var(--space-10, 40px);
+  --ax-private-avatar-font-size: var(--font-size-body-md, 14px);
+  --ax-private-avatar-badge-size: var(--space-2, 8px);
+}
+
+.ax-avatar--size-lg {
+  --ax-private-avatar-size: var(--space-16, 64px);
+  --ax-private-avatar-font-size: var(--font-size-heading-sm, 20px);
+  --ax-private-avatar-badge-size: var(--space-3, 12px);
+}

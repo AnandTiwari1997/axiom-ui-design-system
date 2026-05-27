@@ -1,0 +1,19 @@
+/* =========================
+   COMPONENT: Icon
+   MODULE: Index (Entry Point)
+   -------------------------
+   Rule 280: Strict Import Cascade.
+   1. Tokens (Abstraction)
+   2. Base (Resets/Foundations)
+   3. Layout (Structure)
+   4. Variants (Modifiers)
+   5. Interactions (Hover/Focus)
+   6. States (Dynamic)
+   ========================= */
+
+@import url("./icon.tokens.css");
+@import url("./icon.base.css");
+@import url("./icon.layout.css");
+@import url("./icon.variants.css");
+@import url("./icon.interactions.css");
+@import url("./icon.states.css");

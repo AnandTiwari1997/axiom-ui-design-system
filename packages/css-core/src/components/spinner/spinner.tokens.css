@@ -1,0 +1,37 @@
+/* =========================
+   COMPONENT: Spinner
+   ROLE: Logic Gate Tokens
+   Prefix: .ax-spinner
+   -------------------------
+   Tier 1: --ax-private-spinner-* (Internal Modifiable)
+   Tier 2: --ax-spinner-* (Logic Gate / Shadow)
+   ========================= */
+
+.ax-spinner {
+  /* --- Tier 1: System/Semantic Defaults --- */
+  --ax-private-spinner-font-family: var(--font-family-base);
+  --ax-private-spinner-font-size: var(--font-size-label-md);
+  --ax-private-spinner-size: var(--comp-height-md, var(--space-8));
+  --ax-private-spinner-color: var(--color-primary);
+  --ax-private-spinner-speed: 750ms;
+  --ax-private-spinner-stroke: 1px;
+  --ax-private-spinner-gap: var(--space-2);
+  --ax-private-spinner-opacity: var(--opacity-opaque);
+
+  /* 1px Stroke Mandate */
+  --ax-private-spinner-animation: spin var(--ax-private-spinner-speed) linear infinite;
+
+  /* --- Tier 2: The Logic Gate --- */
+  --ax-spinner-size: var(--spinner-size, var(--ax-private-spinner-size));
+  --ax-spinner-color: var(--spinner-color, var(--ax-private-spinner-color));
+  --ax-spinner-speed: var(--spinner-speed, var(--ax-private-spinner-speed));
+  --ax-spinner-stroke: var(--spinner-stroke, var(--ax-private-spinner-stroke));
+  --ax-spinner-gap: var(--spinner-gap, var(--ax-private-spinner-gap));
+  --ax-spinner-opacity: var(--spinner-opacity, var(--ax-private-spinner-opacity));
+  --ax-spinner-animation: var(--spinner-animation, var(--ax-private-spinner-animation));
+
+  /* --- Track Logic --- */
+  --ax-spinner-font-family: var(--spinner-font-family, var(--ax-private-spinner-font-family));
+  --ax-spinner-font-size: var(--spinner-font-size, var(--ax-private-spinner-font-size));
+  --ax-spinner-track-color: var(--spinner-track-color, var(--color-surface-container-highest));
+}

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-tooltip
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-tooltip-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-tooltip-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+.ax-tooltip {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography */
+  --ax-private-tooltip-font-family: var(--font-family-base);
+  --ax-private-tooltip-font-size: var(--font-size-label-md);
+  --ax-private-tooltip-line-height: var(--leading-none, 1);
+
+  /* Semantic Accent Variable Anchor */
+  --ax-private-tooltip-accent: var(--color-on-background);
+  --ax-private-tooltip-accent-color: var(--color-background);
+
+  /* Colors derived dynamically from Accent variables */
+  --ax-private-tooltip-bg: var(--ax-tooltip-accent);
+  --ax-private-tooltip-color: var(--ax-tooltip-accent-color);
+  --ax-private-tooltip-border-color: transparent;
+
+  /* Dimensions */
+  --ax-private-tooltip-radius: var(--radius-default, 4px);
+  --ax-private-tooltip-padding-x: var(--space-3, 12px);
+  --ax-private-tooltip-padding-y: var(--space-2, 8px);
+  --ax-private-tooltip-max-width: 240px;
+  --ax-private-tooltip-arrow-size: 8px;
+  --ax-private-tooltip-z-index: var(--z-popover, 1000);
+  --ax-private-tooltip-offset: 4px;
+
+  /* Visual Effects */
+  --ax-private-tooltip-shadow: var(--shadow-l2);
+  --ax-private-tooltip-opacity: 0;
+  --ax-private-tooltip-scale: 0.95;
+  --ax-private-tooltip-translate-x: 0;
+  --ax-private-tooltip-translate-y: 0;
+
+  /* Motion */
+  --ax-private-tooltip-transition-duration: var(--duration-fast, 150ms);
+  --ax-private-tooltip-transition-timing: var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+
+  /* Arrow Settings */
+  --ax-private-tooltip-arrow-z-index: var(--z-elevated, 2);
+  --ax-private-tooltip-arrow-radius: var(--radius-xs, 2px);
+  --ax-private-tooltip-arrow-position-top: auto;
+  --ax-private-tooltip-arrow-position-bottom: auto;
+  --ax-private-tooltip-arrow-position-left: auto;
+  --ax-private-tooltip-arrow-position-right: auto;
+  --ax-private-tooltip-arrow-transform: rotate(45deg);
+
+  /* Arrow Overlapping Border Colors */
+  --ax-private-tooltip-arrow-border-top-color: var(--ax-tooltip-border-color);
+  --ax-private-tooltip-arrow-border-bottom-color: var(--ax-tooltip-border-color);
+  --ax-private-tooltip-arrow-border-left-color: var(--ax-tooltip-border-color);
+  --ax-private-tooltip-arrow-border-right-color: var(--ax-tooltip-border-color);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-tooltip-font-family: var(--tooltip-font-family, var(--ax-private-tooltip-font-family));
+  --ax-tooltip-font-size: var(--tooltip-font-size, var(--ax-private-tooltip-font-size));
+  --ax-tooltip-line-height: var(--tooltip-line-height, var(--ax-private-tooltip-line-height));
+
+  /* Colors */
+  --ax-tooltip-bg: var(--tooltip-bg, var(--ax-private-tooltip-bg));
+  --ax-tooltip-color: var(--tooltip-color, var(--ax-private-tooltip-color));
+  --ax-tooltip-border-color: var(--tooltip-border-color, var(--ax-private-tooltip-border-color));
+  --ax-tooltip-accent: var(--tooltip-accent, var(--ax-private-tooltip-accent));
+  --ax-tooltip-accent-color: var(--tooltip-accent-color, var(--ax-private-tooltip-accent-color));
+
+  /* Dimensions */
+  --ax-tooltip-radius: var(--tooltip-radius, var(--ax-private-tooltip-radius));
+  --ax-tooltip-padding-x: var(--tooltip-padding-x, var(--ax-private-tooltip-padding-x));
+  --ax-tooltip-padding-y: var(--tooltip-padding-y, var(--ax-private-tooltip-padding-y));
+  --ax-tooltip-max-width: var(--tooltip-max-width, var(--ax-private-tooltip-max-width));
+  --ax-tooltip-arrow-size: var(--tooltip-arrow-size, var(--ax-private-tooltip-arrow-size));
+  --ax-tooltip-z-index: var(--tooltip-z-index, var(--ax-private-tooltip-z-index));
+  --ax-tooltip-offset: var(--tooltip-offset, var(--ax-private-tooltip-offset));
+
+  /* Visual Effects */
+  --ax-tooltip-shadow: var(--tooltip-shadow, var(--ax-private-tooltip-shadow));
+  --ax-tooltip-opacity: var(--tooltip-opacity, var(--ax-private-tooltip-opacity));
+  --ax-tooltip-scale: var(--tooltip-scale, var(--ax-private-tooltip-scale));
+  --ax-tooltip-translate-x: var(--tooltip-translate-x, var(--ax-private-tooltip-translate-x));
+  --ax-tooltip-translate-y: var(--tooltip-translate-y, var(--ax-private-tooltip-translate-y));
+
+  /* Motion */
+  --ax-tooltip-transition-duration: var(--tooltip-transition-duration, var(--ax-private-tooltip-transition-duration));
+  --ax-tooltip-transition-timing: var(--tooltip-transition-timing, var(--ax-private-tooltip-transition-timing));
+
+  /* Arrow Settings (Tier 2 RHS) */
+  --ax-tooltip-arrow-z-index: var(--tooltip-arrow-z-index, var(--ax-private-tooltip-arrow-z-index));
+  --ax-tooltip-arrow-radius: var(--tooltip-arrow-radius, var(--ax-private-tooltip-arrow-radius));
+  --ax-tooltip-arrow-position-top: var(--tooltip-arrow-position-top, var(--ax-private-tooltip-arrow-position-top));
+  --ax-tooltip-arrow-position-bottom: var(--tooltip-arrow-position-bottom, var(--ax-private-tooltip-arrow-position-bottom));
+  --ax-tooltip-arrow-position-left: var(--tooltip-arrow-position-left, var(--ax-private-tooltip-arrow-position-left));
+  --ax-tooltip-arrow-position-right: var(--tooltip-arrow-position-right, var(--ax-private-tooltip-arrow-position-right));
+  --ax-tooltip-arrow-transform: var(--tooltip-arrow-transform, var(--ax-private-tooltip-arrow-transform));
+
+  /* Arrow Overlapping Border Colors (Tier 2 RHS) */
+  --ax-tooltip-arrow-border-top-color: var(--tooltip-arrow-border-top-color, var(--ax-private-tooltip-arrow-border-top-color));
+  --ax-tooltip-arrow-border-bottom-color: var(--tooltip-arrow-border-bottom-color, var(--ax-private-tooltip-arrow-border-bottom-color));
+  --ax-tooltip-arrow-border-left-color: var(--tooltip-arrow-border-left-color, var(--ax-private-tooltip-arrow-border-left-color));
+  --ax-tooltip-arrow-border-right-color: var(--tooltip-arrow-border-right-color, var(--ax-private-tooltip-arrow-border-right-color));
+}

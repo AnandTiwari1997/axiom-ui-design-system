@@ -1,0 +1,13 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar Interactions
+   ROLE: Hover, Focus, & Active States
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Assign ONLY to Tier 1 LHS private variables (--ax-private-progress-bar-*).
+   ========================================================================== */
+
+/* Track Hover Behavior */
+.ax-progress-bar:where(:not(.is-disabled)):hover {
+  filter: brightness(0.95);
+}

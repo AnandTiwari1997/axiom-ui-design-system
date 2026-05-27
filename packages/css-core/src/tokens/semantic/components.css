@@ -1,0 +1,57 @@
+/* =========================
+   LAYER: Semantic Tokens
+   CATEGORY: Component Defaults
+   -------------------------
+   Rule: Reusable component-level semantic tokens.
+   ========================= */
+
+:root {
+  /* Shared Component Heights */
+  --comp-height-sm: var(--space-8);
+
+  /* 32px */
+  --comp-height-md: var(--space-10);
+
+  /* 40px */
+  --comp-height-lg: var(--space-12);
+
+  /* 48px */
+
+  /* Shared Component Padding */
+  --comp-padding-sm: var(--space-3);
+  --comp-padding-md: var(--space-4);
+  --comp-padding-lg: var(--space-5);
+
+  /* Shared Component Gaps */
+  --comp-gap-sm: var(--space-1);
+  --comp-gap-md: var(--primitive-space-1-5);
+  --comp-gap-lg: var(--space-2);
+  --comp-label-gap: var(--space-2);
+  --comp-hint-gap: var(--primitive-space-1-5);
+
+  /* Shared Component Typography */
+  --comp-font-size-sm: var(--font-size-label-md);
+  --comp-font-size-md: var(--font-size-body-md);
+  --comp-font-size-lg: var(--font-size-body-lead);
+
+  /* Shared Component Decoration */
+  --comp-radius: var(--radius-default);
+  --comp-border-width: var(--border-thin);
+  --comp-icon-ratio: 1.25em;
+
+  /* Shared Icon Sizes */
+  --comp-icon-size-sm: var(--space-4);
+  --comp-icon-size-md: var(--space-5);
+  --comp-icon-size-lg: var(--space-6);
+  --comp-icon-size-xl: var(--space-8);
+
+  /* Shared Icon Properties */
+  --comp-icon-stroke: 1.5px;
+
+  /* Shared Interaction Constants */
+  --comp-interaction-hover-amount: 25%;
+  --comp-interaction-active-amount: 10%;
+  --comp-interaction-ghost-hover-amount: 8%;
+  --scale-active: 0.95;
+  --size-touch-target: 44px;
+}

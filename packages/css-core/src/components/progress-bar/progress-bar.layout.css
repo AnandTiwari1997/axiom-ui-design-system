@@ -1,0 +1,19 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar Layout
+   ROLE: Layout & Structural Coordinates
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Enforce complete structural box-sizing models.
+   ========================================================================== */
+
+.ax-progress-bar,
+.ax-progress-bar *,
+.ax-progress-bar *::before,
+.ax-progress-bar *::after {
+  box-sizing: border-box;
+}
+
+.ax-progress-bar {
+  position: relative;
+  width: 100%;
+}

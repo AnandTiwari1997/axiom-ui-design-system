@@ -1,0 +1,24 @@
+/* =========================
+   COMPONENT: Input Interactions
+   ROLE: Reactive Interaction States.
+   Prefix: .ax-input
+   -------------------------
+   Rule: Rule 13 (Reactive Logic) + Centralized Tokens.
+   ========================= */
+
+/* --- Hover State --- */
+@media (hover: hover) {
+  .ax-input:where(:not(.is-disabled, .is-read-only, .is-error)):hover {
+    --ax-private-input-bg: color-mix(in srgb, var(--input-bg, var(--ax-private-input-base-bg)), var(--color-interaction-surface) 5%);
+    --ax-private-input-border-color: var(--color-outline);
+    --ax-private-input-shadow: var(--shadow-l1);
+  }
+}
+
+/* --- Focus State --- */
+.ax-input:where(:not(.is-disabled, .is-read-only, .is-error)):focus-within {
+  --ax-private-input-bg: var(--ax-private-input-base-bg);
+  --ax-private-input-border-color: var(--ax-input-accent);
+  --ax-private-input-icon-color: var(--ax-input-accent);
+  --ax-private-input-shadow: inset 0 0 0 var(--comp-border-width) var(--ax-input-accent);
+}

@@ -1,0 +1,11 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Structural Layout & Spacing
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Spacing/alignment rules separate from look-and-feel logic.
+   ========================================================================== */
+
+/* The base spacing is already defined via gaps in checkbox.base.css.
+   This file ensures container alignments and structural overrides
+   are kept separate from the base DNA. */

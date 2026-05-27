@@ -1,0 +1,73 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Sizing, Accents, and Theme Variants
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* --- 1. SIZES --- */
+.ax-switch--size-sm {
+  --ax-private-switch-thumb-size: var(--switch-thumb-size-sm, var(--space-3));
+
+  /* 12px */
+  --ax-private-switch-padding: var(--switch-padding-sm, var(--space-0-5));
+
+  /* 2px */
+  --ax-private-switch-font-size: var(--font-size-label-md);
+  --ax-private-switch-hint-font-size: var(--font-size-micro-data, 10px);
+}
+
+.ax-switch--size-lg {
+  --ax-private-switch-thumb-size: var(--switch-thumb-size-lg, var(--space-5));
+
+  /* 20px */
+  --ax-private-switch-padding: var(--switch-padding-lg, var(--space-0-5));
+
+  /* 2px */
+  --ax-private-switch-font-size: var(--font-size-heading-sm);
+  --ax-private-switch-hint-font-size: var(--font-size-body-md);
+}
+
+/* --- 2. ACCENTS --- */
+.ax-switch--accent-primary {
+  --ax-private-switch-accent: var(--color-primary);
+}
+
+.ax-switch--accent-secondary {
+  --ax-private-switch-accent: var(--color-secondary);
+}
+
+.ax-switch--accent-info {
+  --ax-private-switch-accent: var(--color-info);
+}
+
+.ax-switch--accent-warning {
+  --ax-private-switch-accent: var(--color-warning);
+}
+
+.ax-switch--accent-success {
+  --ax-private-switch-accent: var(--color-success);
+}
+
+.ax-switch--accent-danger {
+  --ax-private-switch-accent: var(--color-error);
+}
+
+/* --- 3. VISUAL VARIANTS --- */
+
+/* Default Variant checked state */
+.ax-switch--variant-default:has(:checked) {
+  --ax-private-switch-bg: var(--ax-switch-accent);
+  --ax-private-switch-border-color: var(--ax-switch-accent);
+  --ax-private-switch-thumb-bg: var(--color-white);
+}
+
+/* Outline Variant checked state */
+.ax-switch--variant-outline:has(:checked) {
+  --ax-private-switch-bg: transparent;
+
+  /* Remains transparent or clear as per specification */
+  --ax-private-switch-border-color: var(--ax-switch-accent);
+  --ax-private-switch-thumb-bg: var(--ax-switch-accent);
+}

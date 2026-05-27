@@ -1,0 +1,118 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Structural DNA & Core Resets
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-checkbox                   → Root container (Label wrapper)
+     .ax-checkbox__input          → Native hidden checkbox (Hidden controller)
+     .ax-checkbox__box            → Custom checkbox square (Visual container)
+       .ax-checkbox__icon         → SVG checkmark (Check status indicator)
+       .ax-checkbox__dash         → Indeterminate line (Indeterminate status)
+     .ax-checkbox__content        → Text content container (Label & Hint stack)
+       .ax-checkbox__label        → Label text (Main description)
+       .ax-checkbox__hint         → Hint text (Secondary details)
+       .ax-checkbox__error        → Validation message (Error feedback)
+───────────────────────────────────────────── */
+
+/* --- Root Container --- */
+.ax-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ax-checkbox-gap);
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  font-family: var(--ax-checkbox-font-family);
+  transition: all var(--ax-checkbox-transition-duration) var(--ax-checkbox-transition-timing);
+  opacity: var(--ax-checkbox-opacity);
+}
+
+/* --- Hidden Input --- */
+.ax-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* --- Box (Custom Checkbox Visual) --- */
+.ax-checkbox__box {
+  flex-shrink: 0;
+  width: var(--ax-checkbox-size);
+  height: var(--ax-checkbox-size);
+  margin-top: var(--ax-checkbox-border-width);
+  border: var(--ax-checkbox-border-width) solid var(--ax-checkbox-border-color);
+  border-radius: var(--ax-checkbox-radius);
+  background-color: var(--ax-checkbox-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--ax-checkbox-shadow);
+  transition: all var(--ax-checkbox-transition-duration) var(--ax-checkbox-transition-timing);
+  position: relative;
+
+  /* Setup relative positioning for ::after touch target expansion */
+}
+
+/* --- Touch Targets (Invisible Hit-Area Pattern) --- */
+.ax-checkbox__box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  min-width: var(--size-touch-target, 44px);
+  min-height: var(--size-touch-target, 44px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+/* --- Icon (Checkmark) --- */
+.ax-checkbox__icon {
+  width: var(--ax-checkbox-icon-size);
+  height: var(--ax-checkbox-icon-size);
+  fill: none;
+  stroke: var(--ax-checkbox-icon-color);
+  stroke-width: var(--icon-stroke-weight, 2px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--ax-checkbox-icon-opacity);
+  transition: opacity var(--ax-checkbox-transition-duration) var(--ax-checkbox-transition-timing);
+}
+
+/* --- Icon (Indeterminate Dash) --- */
+.ax-checkbox__dash {
+  width: calc(var(--ax-checkbox-icon-size) - var(--space-1));
+  height: var(--ax-checkbox-border-width);
+  background-color: var(--ax-checkbox-icon-color);
+  border-radius: var(--border-thin, 1px);
+  opacity: var(--ax-checkbox-icon-opacity);
+}
+
+/* --- Content Wrapper --- */
+.ax-checkbox__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ax-checkbox-content-gap);
+}
+
+/* --- Label Typography & Color (Cascades over utilities.css naturally) --- */
+.ax-checkbox__label {
+  color: var(--ax-checkbox-label-color);
+  font-size: var(--ax-checkbox-font-size);
+  font-weight: var(--ax-checkbox-font-weight);
+}
+
+/* --- Hint Typography & Color (Cascades over utilities.css naturally) --- */
+.ax-checkbox__hint {
+  color: var(--ax-checkbox-hint-color);
+  font-size: var(--ax-checkbox-hint-font-size);
+  padding-top: var(--ax-checkbox-hint-margin-top);
+}

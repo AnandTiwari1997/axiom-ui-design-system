@@ -1,0 +1,47 @@
+/* =========================
+   COMPONENT: Spinner
+   ROLE: Visual Modifiers (Variants, Sizes, Accents)
+   Prefix: .ax-spinner
+   -------------------------
+   Rule: LHS Rule (Assign ONLY Tier 1 Variables)
+   ========================= */
+
+/* --- 1. Sizes --- */
+
+.ax-spinner--size-sm {
+  --ax-private-spinner-size: var(--comp-height-sm, var(--space-4));
+}
+
+.ax-spinner--size-md {
+  --ax-private-spinner-size: var(--comp-height-md, var(--space-8));
+}
+
+.ax-spinner--size-lg {
+  --ax-private-spinner-size: var(--comp-height-lg, var(--space-12));
+}
+
+/* --- 2. Accents --- */
+
+.ax-spinner--accent-primary {
+  --ax-private-spinner-color: var(--color-primary);
+}
+
+.ax-spinner--accent-secondary {
+  --ax-private-spinner-color: var(--color-secondary);
+}
+
+.ax-spinner--accent-success {
+  --ax-private-spinner-color: var(--color-success);
+}
+
+.ax-spinner--accent-warning {
+  --ax-private-spinner-color: var(--color-warning);
+}
+
+.ax-spinner--accent-danger {
+  --ax-private-spinner-color: var(--color-error);
+}
+
+.ax-spinner--accent-info {
+  --ax-private-spinner-color: var(--color-info);
+}

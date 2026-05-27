@@ -1,0 +1,107 @@
+/* ==========================================================================
+   COMPONENT: RadioButton
+   ROLE: Structural DNA & Core Resets
+   Prefix: .ax-radio
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-radio                  → Root label wrapper
+     .ax-radio__input         → Hidden native radio input
+     .ax-radio__control       → Custom visual circle
+       .ax-radio__dot         → The inner selection dot
+     .ax-radio__content       → Text layout wrapper
+       .ax-radio__label       → Main field label
+       .ax-radio__hint        → Supporting hint text
+       .ax-radio__error       → Standardized error message
+   ───────────────────────────────────────────── */
+
+/* --- Root Container --- */
+.ax-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ax-radio-gap);
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  font-family: var(--ax-radio-font-family);
+  transition: all var(--ax-radio-transition-duration) var(--ax-radio-transition-timing);
+  opacity: var(--ax-radio-opacity);
+}
+
+/* --- Hidden Input --- */
+.ax-radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* --- Control (Custom Radio Visual) --- */
+.ax-radio__control {
+  flex-shrink: 0;
+  width: var(--ax-radio-size);
+  height: var(--ax-radio-size);
+  margin-top: var(--ax-radio-control-margin-top);
+  border: var(--ax-radio-border-width) solid var(--ax-radio-border-color);
+  border-radius: var(--ax-radio-radius);
+  background-color: var(--ax-radio-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--ax-radio-shadow);
+  transition: all var(--ax-radio-transition-duration) var(--ax-radio-transition-timing);
+  position: relative;
+}
+
+/* --- Touch Targets (Invisible Hit-Area Pattern) --- */
+.ax-radio__control::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  min-width: var(--size-touch-target, 44px);
+  min-height: var(--size-touch-target, 44px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+/* --- Inner Selection Dot --- */
+.ax-radio__dot {
+  width: var(--ax-radio-inner-size);
+  height: var(--ax-radio-inner-size);
+  background-color: var(--ax-radio-dot-color);
+  border-radius: var(--ax-radio-radius);
+  opacity: var(--ax-radio-dot-opacity);
+  transform: scale(var(--ax-radio-dot-scale));
+  transition: all var(--ax-radio-transition-duration) var(--ax-radio-transition-timing);
+}
+
+/* --- Content Wrapper --- */
+.ax-radio__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ax-radio-content-gap);
+}
+
+/* --- Label Typography & Color --- */
+.ax-radio__label {
+  color: var(--ax-radio-label-color);
+  font-weight: var(--ax-radio-font-weight);
+  line-height: var(--ax-radio-line-height);
+}
+
+/* --- Hint Typography & Color --- */
+.ax-radio__hint {
+  padding-top: var(--ax-radio-hint-margin-top);
+}
+
+/* --- Error Typography & Color --- */
+.ax-radio__error {
+  padding-top: var(--ax-radio-hint-margin-top);
+}

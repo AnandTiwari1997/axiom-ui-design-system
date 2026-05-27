@@ -1,0 +1,73 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Structural DNA & Core Resets
+   Prefix: .ax-tooltip
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================= */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-tooltip                   → Floating container (positioning & motion wrapper)
+     .ax-tooltip__content        → The visible text/content bubble
+     .ax-tooltip__arrow          → Pointer element
+   ───────────────────────────────────────────── */
+
+.ax-tooltip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  z-index: var(--ax-tooltip-z-index);
+  pointer-events: none;
+  box-sizing: border-box;
+
+  /* Motion and Visibility initial states */
+  opacity: var(--ax-tooltip-opacity);
+  visibility: hidden;
+  filter: drop-shadow(var(--ax-tooltip-shadow));
+
+  /* Combined transformation resolving scale and positional offsets */
+  transform: scale(var(--ax-tooltip-scale)) translate(var(--ax-tooltip-translate-x), var(--ax-tooltip-translate-y));
+
+  /* Transition rules */
+  transition:
+    opacity var(--ax-tooltip-transition-duration) var(--ax-tooltip-transition-timing),
+    visibility var(--ax-tooltip-transition-duration) var(--ax-tooltip-transition-timing),
+    transform var(--ax-tooltip-transition-duration) var(--ax-tooltip-transition-timing),
+    filter var(--ax-tooltip-transition-duration) var(--ax-tooltip-transition-timing);
+}
+
+.ax-tooltip__content {
+  background-color: var(--ax-tooltip-bg);
+  color: var(--ax-tooltip-color);
+  border: 1px solid var(--ax-tooltip-border-color);
+  padding: var(--ax-tooltip-padding-y) var(--ax-tooltip-padding-x);
+  border-radius: var(--ax-tooltip-radius);
+  box-sizing: border-box;
+
+  /* Typography */
+  font-family: var(--ax-tooltip-font-family);
+  font-size: var(--ax-tooltip-font-size);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--ax-tooltip-line-height);
+  text-align: center;
+  white-space: nowrap;
+  max-width: var(--ax-tooltip-max-width);
+}
+
+.ax-tooltip__arrow {
+  position: absolute;
+  inset: var(--ax-tooltip-arrow-position-top) var(--ax-tooltip-arrow-position-right) var(--ax-tooltip-arrow-position-bottom) var(--ax-tooltip-arrow-position-left);
+  width: var(--ax-tooltip-arrow-size);
+  height: var(--ax-tooltip-arrow-size);
+  background-color: var(--ax-tooltip-bg);
+  border-width: var(--border-thin, 1px);
+  border-style: solid;
+  border-color: var(--ax-tooltip-arrow-border-top-color) var(--ax-tooltip-arrow-border-right-color) var(--ax-tooltip-arrow-border-bottom-color) var(--ax-tooltip-arrow-border-left-color);
+  transform: var(--ax-tooltip-arrow-transform);
+  z-index: var(--ax-tooltip-arrow-z-index);
+  box-sizing: border-box;
+}

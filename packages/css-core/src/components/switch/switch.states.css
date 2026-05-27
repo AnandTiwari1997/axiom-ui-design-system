@@ -1,0 +1,19 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Runtime States (Focus, Error, Disabled)
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* Checked State Translation */
+.ax-switch:has(.ax-switch__input:checked) {
+  --ax-private-switch-translate: calc(var(--ax-switch-width) - var(--ax-switch-thumb-size) - var(--ax-switch-padding));
+}
+
+/* Error Validation State */
+.ax-switch:where(.is-error) {
+  --ax-private-switch-accent: var(--ax-switch-error-color);
+  --ax-private-switch-label-color: var(--ax-switch-error-color);
+  --ax-private-switch-border-color: var(--ax-switch-error-color);
+}

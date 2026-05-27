@@ -1,0 +1,76 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Layout & Directional Positioning
+   Prefix: .ax-tooltip
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* === TOP PLACEMENT === */
+.ax-tooltip--top {
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: calc(var(--ax-tooltip-arrow-size) / 2 + var(--ax-tooltip-offset));
+
+  --ax-private-tooltip-translate-x: -50%;
+  --ax-private-tooltip-translate-y: 4px;
+
+  /* Arrow Placement Variables */
+  --ax-private-tooltip-arrow-position-bottom: 1px;
+  --ax-private-tooltip-arrow-position-left: 50%;
+  --ax-private-tooltip-arrow-transform: translate(-50%, 50%) rotate(45deg);
+  --ax-private-tooltip-arrow-border-top-color: transparent;
+  --ax-private-tooltip-arrow-border-left-color: transparent;
+}
+
+/* === BOTTOM PLACEMENT === */
+.ax-tooltip--bottom {
+  top: 100%;
+  left: 50%;
+  margin-top: calc(var(--ax-tooltip-arrow-size) / 2 + var(--ax-tooltip-offset));
+
+  --ax-private-tooltip-translate-x: -50%;
+  --ax-private-tooltip-translate-y: -4px;
+
+  /* Arrow Placement Variables */
+  --ax-private-tooltip-arrow-position-top: 1px;
+  --ax-private-tooltip-arrow-position-left: 50%;
+  --ax-private-tooltip-arrow-transform: translate(-50%, -50%) rotate(45deg);
+  --ax-private-tooltip-arrow-border-bottom-color: transparent;
+  --ax-private-tooltip-arrow-border-right-color: transparent;
+}
+
+/* === LEADING (LEFT) PLACEMENT === */
+.ax-tooltip--leading {
+  right: 100%;
+  top: 50%;
+  margin-right: calc(var(--ax-tooltip-arrow-size) / 2 + var(--ax-tooltip-offset));
+
+  --ax-private-tooltip-translate-x: 4px;
+  --ax-private-tooltip-translate-y: -50%;
+
+  /* Arrow Placement Variables */
+  --ax-private-tooltip-arrow-position-right: 1px;
+  --ax-private-tooltip-arrow-position-top: 50%;
+  --ax-private-tooltip-arrow-transform: translate(50%, -50%) rotate(45deg);
+  --ax-private-tooltip-arrow-border-bottom-color: transparent;
+  --ax-private-tooltip-arrow-border-left-color: transparent;
+}
+
+/* === TRAILING (RIGHT) PLACEMENT === */
+.ax-tooltip--trailing {
+  left: 100%;
+  top: 50%;
+  margin-left: calc(var(--ax-tooltip-arrow-size) / 2 + var(--ax-tooltip-offset));
+
+  --ax-private-tooltip-translate-x: -4px;
+  --ax-private-tooltip-translate-y: -50%;
+
+  /* Arrow Placement Variables */
+  --ax-private-tooltip-arrow-position-left: 1px;
+  --ax-private-tooltip-arrow-position-top: 50%;
+  --ax-private-tooltip-arrow-transform: translate(-50%, -50%) rotate(45deg);
+  --ax-private-tooltip-arrow-border-top-color: transparent;
+  --ax-private-tooltip-arrow-border-right-color: transparent;
+}

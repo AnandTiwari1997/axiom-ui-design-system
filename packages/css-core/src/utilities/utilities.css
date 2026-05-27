@@ -1,0 +1,151 @@
+/* =========================
+   LAYER: Utilities
+   Purpose: Global helper classes for quick styling.
+   Rule: Prefix with .u- or specific functional names.
+   ========================= */
+
+/* --- GENERIC INTERACTION --- */
+
+.u-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.u-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Technical State Mapping: Weight shift without layout shift */
+.u-link-technical {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--font-weight-regular);
+  transition: all var(--duration-utility) var(--ease-in-out);
+}
+
+.u-link-technical:active,
+.u-link-technical.is-active {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --- VERTICAL RHYTHM (STACKING - Fluid) --- */
+
+.u-stack-md {
+  margin-bottom: var(--space-fluid-6);
+}
+
+.u-stack-lg {
+  margin-bottom: var(--space-fluid-8);
+}
+
+.u-stack-xl {
+  margin-bottom: var(--space-fluid-10);
+}
+
+/* --- ARCHITECTURAL SURFACES --- */
+
+.u-surface-border {
+  border: var(--border-thin) solid var(--color-outline-variant);
+}
+
+/* --- STACKING ORDER (Z-INDEX) --- */
+
+.u-z-hide {
+  z-index: var(--z-hide);
+}
+
+.u-z-base {
+  z-index: var(--z-base);
+}
+
+.u-z-sticky {
+  z-index: var(--z-sticky);
+}
+
+.u-z-overlay {
+  z-index: var(--z-overlay);
+}
+
+.u-z-modal {
+  z-index: var(--z-modal);
+}
+
+.u-z-popover {
+  z-index: var(--z-popover);
+}
+
+.u-z-toast {
+  z-index: var(--z-toast);
+}
+
+/* --- LABEL SYSTEM UTILITIES --- */
+
+:where(.u-label) {
+  display: flex;
+  color: var(--label-color, var(--color-on-surface-variant));
+  font-family: var(--label-font-family, var(--font-family-base));
+  font-size: var(--label-font-size, var(--font-size-label-md));
+  font-weight: var(--label-font-weight, var(--font-weight-bold));
+  line-height: var(--label-line-height, var(--leading-heading-lg));
+  margin-bottom: var(--label-margin-bottom, var(--comp-label-gap));
+  gap: var(--space-1);
+}
+
+/* --- HINT SYSTEM UTILITIES --- */
+
+:where(.u-hint) {
+  display: flex;
+  align-items: center;
+  gap: var(--hint-gap, var(--space-1));
+  color: var(--hint-color, var(--color-on-surface-variant));
+  font-family: var(--hint-font-family, var(--font-family-base));
+  font-size: var(--hint-font-size, var(--font-size-micro-data));
+  line-height: var(--hint-line-height, var(--leading-heading-sm));
+  padding-top: var(--hint-margin-top, var(--comp-hint-gap));
+}
+
+/* --- ERROR SYSTEM UTILITIES --- */
+
+.u-error-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-normal) var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.u-error-wrapper.is-visible {
+  grid-template-rows: 1fr;
+}
+
+.u-error-content {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--error-gap, var(--space-1));
+  color: var(--error-color, var(--color-error));
+  font-family: var(--error-font-family, var(--font-family-base));
+  font-size: var(--error-font-size, var(--font-size-micro-data));
+  line-height: var(--error-line-height, var(--leading-heading-sm));
+  padding-top: var(--error-margin-top, var(--space-1));
+}
+
+/* Semantic / State Variants */
+.is-error:where(.u-label) {
+  color: var(--label-error-color, var(--color-error));
+}
+
+.is-error:where(.u-hint) {
+  color: var(--hint-error-color, var(--color-error));
+}
+
+/* --- DISABLED SYSTEM UTILITIES --- */
+
+.u-disabled {
+  opacity: var(--opacity-disabled, 0.38);
+  filter: grayscale(0.5);
+  pointer-events: none;
+  cursor: not-allowed;
+  color: var(--color-outline);
+  background-color: transparent;
+  border-color: var(--color-outline);
+}

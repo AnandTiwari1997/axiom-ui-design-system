@@ -1,0 +1,19 @@
+/* ==========================================================================
+   COMPONENT: Slider
+   ROLE: Layout & Structural Coordinates
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Enforce complete coordinate models. No nesting.
+   ========================================================================== */
+
+.ax-slider,
+.ax-slider *,
+.ax-slider *::before,
+.ax-slider *::after {
+  box-sizing: border-box;
+}
+
+.ax-slider {
+  position: relative;
+  width: 100%;
+}

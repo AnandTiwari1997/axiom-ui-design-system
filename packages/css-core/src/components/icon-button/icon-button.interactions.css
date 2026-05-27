@@ -1,0 +1,30 @@
+/* =========================
+   COMPONENT: IconButton Interactions
+   ROLE: Manages native pseudo-classes (:hover, :active, :focus-visible).
+   Prefix: .ax-icon-btn
+   -------------------------
+   Rule: Reactive Interaction Logic. (Strict RHS Tier 2)
+   ========================= */
+
+/* Hover state */
+@media (hover: hover) {
+  .ax-icon-btn:where(:not(.is-disabled, .is-loading)):hover {
+    background-color: var(--ax-icon-btn-hover-bg);
+    box-shadow: var(--ax-icon-btn-hover-shadow);
+  }
+}
+
+/* Active/Pressed state */
+.ax-icon-btn:where(:not(.is-disabled, .is-loading)):active {
+  background-color: var(--ax-icon-btn-active-bg);
+  transform: scale(var(--scale-active, 0.95));
+}
+
+/* Focus state */
+.ax-icon-btn:focus-visible {
+  outline: var(--ax-icon-btn-focus-outline-width) solid var(--ax-icon-btn-focus-outline-color);
+  outline-offset: var(--ax-icon-btn-focus-outline-offset);
+  z-index: 3;
+
+  /* Ensure focus ring is visible above siblings */
+}

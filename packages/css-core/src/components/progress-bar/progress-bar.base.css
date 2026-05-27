@@ -1,0 +1,93 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar Base
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Structural DNA. Consumes RHS (Tier 2) variables only.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-progress-bar               → Root container (flexbox)
+     .ax-progress-bar__header     → Top details container (flexbox)
+       .ax-progress-bar__label-group → Icon & label container
+         .ax-progress-bar__icon   → Icon container
+         .ax-progress-bar__label  → Text label
+       .ax-progress-bar__value    → Percentage text
+     .ax-progress-bar__track      → Progress bar background track
+       .ax-progress-bar__fill     → Colored progress filler
+     .ax-progress-bar__footer     → Helper & error info slots
+───────────────────────────────────────────── */
+
+.ax-progress-bar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-family-base);
+  opacity: var(--ax-progress-bar-opacity);
+}
+
+.ax-progress-bar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ax-progress-bar__label-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ax-progress-bar__icon {
+  display: flex;
+  align-items: center;
+  color: var(--ax-progress-bar-accent-color, inherit);
+}
+
+.ax-progress-bar__icon :where(svg) {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.ax-progress-bar__label {
+  font-size: var(--ax-progress-bar-label-font);
+  font-weight: var(--ax-progress-bar-label-weight);
+  color: var(--ax-progress-bar-color-label);
+}
+
+.ax-progress-bar__value {
+  font-family: var(--font-family-mono);
+  font-size: var(--ax-progress-bar-value-font);
+  font-weight: var(--font-weight-medium);
+  color: var(--ax-progress-bar-color-value);
+}
+
+.ax-progress-bar__track {
+  position: relative;
+  width: 100%;
+  height: var(--ax-progress-bar-height);
+  overflow: hidden;
+  background-color: var(--ax-progress-bar-track-bg);
+  border: var(--ax-progress-bar-track-border);
+  border-radius: var(--ax-progress-bar-radius);
+  transition:
+    background-color var(--duration-base) var(--ease-in-out),
+    border-color var(--duration-base) var(--ease-in-out);
+}
+
+.ax-progress-bar__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--ax-progress-bar-fill-bg);
+  border-radius: var(--ax-progress-bar-radius);
+  transition: width var(--duration-base) var(--ease-in-out);
+  animation: var(--ax-progress-bar-animation);
+}
+
+.ax-progress-bar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}

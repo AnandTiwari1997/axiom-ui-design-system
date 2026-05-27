@@ -1,0 +1,32 @@
+/* ==========================================================================
+   COMPONENT: Slider
+   TYPE: Interactions & Kinetics
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Precedence Gates - Apply to Tier 1 LHS private variables where possible.
+   Rule: Traditional selectors. No nesting.
+   ========================================================================== */
+
+/* Darken the track background subtly on hover */
+@media (hover: hover) {
+  :where(.ax-slider:not(.is-disabled) .ax-slider__control-wrapper):hover .ax-slider__track {
+    filter: brightness(0.95);
+  }
+
+  /* Transition tooltip to fully opaque and visible on hover */
+  :where(.ax-slider:not(.is-disabled) .ax-slider__control-wrapper):hover .ax-slider__tooltip {
+    opacity: var(--opacity-opaque);
+    visibility: visible;
+  }
+}
+
+/* Spring-loaded kinetic squeeze & stretch: Scale thumb up on active press or dragging */
+:where(.ax-slider:not(.is-disabled) .ax-slider__input):active~.ax-slider__thumb {
+  --ax-private-slider-thumb-scale: 1.2;
+}
+
+/* Maintain tooltip visibility and transition during active press or dragging */
+:where(.ax-slider:not(.is-disabled) .ax-slider__input):active~.ax-slider__tooltip {
+  opacity: var(--opacity-opaque);
+  visibility: visible;
+}

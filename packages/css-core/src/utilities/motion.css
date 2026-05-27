@@ -1,0 +1,88 @@
+/* =========================
+   LAYER: Utilities
+   TYPE: Motion
+   -------------------------
+   Rule: Pure functional classes for animations.
+   ========================= */
+
+/* --- KEYFRAMES --- */
+
+@keyframes ax-fade-in {
+  from {
+    opacity: var(--opacity-transparent);
+  }
+
+  to {
+    opacity: var(--opacity-opaque);
+  }
+}
+
+@keyframes ax-slide-up-fade {
+  from {
+    opacity: var(--opacity-transparent);
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: var(--opacity-opaque);
+    transform: translateY(0);
+  }
+}
+
+@keyframes ax-scale-in {
+  from {
+    opacity: var(--opacity-transparent);
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: var(--opacity-opaque);
+    transform: scale(1);
+  }
+}
+
+@keyframes ax-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- ANIMATION UTILITIES --- */
+
+.animate-fade-in {
+  animation: ax-fade-in var(--duration-normal) var(--ease-in-out) forwards;
+}
+
+.animate-slide-up {
+  animation: ax-slide-up-fade var(--duration-slow) var(--ease-out-expo) forwards;
+}
+
+.animate-scale-in {
+  animation: ax-scale-in var(--duration-slow) var(--ease-out-expo) forwards;
+}
+
+.animate-spin {
+  animation: ax-spin var(--duration-slow) linear infinite;
+}
+
+/* --- INTERACTIVE MICRO-ANIMATIONS --- */
+
+.hover-lift {
+  transition: transform var(--duration-fast) var(--ease-in-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.active-press {
+  transition: transform var(--duration-fast) var(--ease-in-out);
+}
+
+.active-press:active {
+  transform: scale(0.97);
+}

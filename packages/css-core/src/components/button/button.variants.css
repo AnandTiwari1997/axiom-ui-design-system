@@ -1,0 +1,87 @@
+/* =========================
+   COMPONENT: Button Variants
+   ROLE: Maps visual styles (sizes, variants, accents) to internal modifiable variables.
+   -------------------------
+   Rule: Visual Modifiers.
+   ========================= */
+
+/* --- Size Variants --- */
+
+/* Target only MODIFIABLE internal variables (--ax-private) */
+
+.ax-btn--size-sm {
+  --ax-private-btn-height: var(--comp-height-sm);
+  --ax-private-btn-px: var(--comp-padding-sm);
+  --ax-private-btn-gap: var(--comp-gap-sm);
+  --ax-private-btn-font-size: var(--font-size-label-md);
+}
+
+.ax-btn--size-md {
+  --ax-private-btn-height: var(--comp-height-md);
+  --ax-private-btn-px: var(--comp-padding-md);
+  --ax-private-btn-gap: var(--comp-gap-md);
+  --ax-private-btn-font-size: var(--font-size-body-md);
+}
+
+.ax-btn--size-lg {
+  --ax-private-btn-height: var(--comp-height-lg);
+  --ax-private-btn-px: var(--comp-padding-lg);
+  --ax-private-btn-gap: var(--comp-gap-lg);
+  --ax-private-btn-font-size: var(--font-size-body-lg);
+}
+
+/* --- Visual Variants --- */
+.ax-btn--variant-default {
+  --ax-private-btn-bg: var(--ax-btn-accent);
+  --ax-private-btn-color: var(--ax-btn-on-accent);
+  --ax-private-btn-border-color: transparent;
+  --ax-private-btn-hover-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-white) var(--comp-interaction-hover-amount));
+  --ax-private-btn-active-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-black) var(--comp-interaction-active-amount));
+}
+
+.ax-btn--variant-outline {
+  --ax-private-btn-bg: transparent;
+  --ax-private-btn-color: var(--ax-btn-accent);
+  --ax-private-btn-border-color: var(--ax-btn-accent);
+  --ax-private-btn-hover-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-interaction-surface) var(--comp-interaction-ghost-hover-amount));
+  --ax-private-btn-active-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-interaction-surface) var(--comp-interaction-active-amount));
+}
+
+.ax-btn--variant-ghost {
+  --ax-private-btn-bg: transparent;
+  --ax-private-btn-color: var(--ax-btn-accent);
+  --ax-private-btn-border-color: transparent;
+  --ax-private-btn-hover-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-interaction-surface) var(--comp-interaction-ghost-hover-amount));
+  --ax-private-btn-active-bg: color-mix(in srgb, var(--ax-btn-bg), var(--color-interaction-surface) var(--comp-interaction-active-amount));
+}
+
+/* --- Accent Variants --- */
+.ax-btn--accent-primary {
+  --ax-private-btn-accent: var(--color-primary);
+  --ax-private-btn-on-accent: var(--color-on-primary);
+}
+
+.ax-btn--accent-secondary {
+  --ax-private-btn-accent: var(--color-secondary);
+  --ax-private-btn-on-accent: var(--color-on-secondary);
+}
+
+.ax-btn--accent-success {
+  --ax-private-btn-accent: var(--color-success);
+  --ax-private-btn-on-accent: var(--color-on-success);
+}
+
+.ax-btn--accent-warning {
+  --ax-private-btn-accent: var(--color-warning);
+  --ax-private-btn-on-accent: var(--color-on-warning);
+}
+
+.ax-btn--accent-danger {
+  --ax-private-btn-accent: var(--color-error);
+  --ax-private-btn-on-accent: var(--color-on-error);
+}
+
+.ax-btn--accent-info {
+  --ax-private-btn-accent: var(--color-info);
+  --ax-private-btn-on-accent: var(--color-on-info);
+}

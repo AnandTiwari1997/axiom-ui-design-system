@@ -1,0 +1,21 @@
+/* =========================
+   COMPONENT: Chip States
+   ROLE: Component-local Logic States.
+   Prefix: .ax-chip
+   -------------------------
+   Rule: Rule 17 (Specificity Normalization).
+   ========================= */
+
+/* --- Selected State --- */
+.ax-chip:where(.is-selected) {
+  --ax-private-chip-bg: var(--ax-chip-accent);
+  --ax-private-chip-color: var(--ax-chip-on-accent);
+  --ax-private-chip-border-color: var(--ax-chip-accent);
+}
+
+/* --- Error State --- */
+.ax-chip:where(.is-error) {
+  --ax-private-chip-bg: var(--color-error-light);
+  --ax-private-chip-color: var(--color-error);
+  --ax-private-chip-border-color: var(--color-error);
+}

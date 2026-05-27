@@ -1,0 +1,28 @@
+/* =========================
+   COMPONENT: Chip Interactions
+   ROLE: Reactive Interaction States.
+   Prefix: .ax-chip
+   -------------------------
+   Rule: Rule 16 (Interactions Guard) + Rule 13 (Reactive Logic).
+   ========================= */
+
+/* --- Base Interaction --- */
+.ax-chip:where(:not(.is-disabled)) {
+  cursor: pointer;
+}
+
+/* --- Hover State --- */
+@media (hover: hover) {
+  .ax-chip:hover:where(:not(.is-disabled, .is-error)) {
+    /* Rule 321: Deriving from final read-only background */
+    background: color-mix(in srgb, var(--ax-chip-bg), var(--ax-chip-accent) 12%);
+
+    --ax-private-chip-shadow: var(--shadow-md);
+  }
+}
+
+/* --- Active State --- */
+.ax-chip:active:where(:not(.is-disabled, .is-error)) {
+  background: color-mix(in srgb, var(--ax-chip-bg), var(--ax-chip-accent) 20%);
+  transform: scale(0.96);
+}

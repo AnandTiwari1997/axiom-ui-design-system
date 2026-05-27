@@ -1,0 +1,14 @@
+{
+  "name": "@axiom-ui/css-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Core CSS tokens and styles for Axiom Design System",
+  "main": "./dist/index.css",
+  "exports": {
+    ".": "./dist/index.css"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  }
+}

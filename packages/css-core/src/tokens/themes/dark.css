@@ -1,0 +1,100 @@
+/* =========================
+   LAYER: Theme Tokens
+   TYPE: Dark Mode
+   -------------------------
+   Rule: Contextual Overrides.
+   Triggers: 
+   1. System Preference (prefers-color-scheme)
+   2. Explicit Attribute ([data-theme='dark'])
+   3. Explicit Class (.ax-theme-dark)
+   ========================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* --- OLD PALETTE (Commented for reference) --- */
+
+    /* --color-background: var(--primitive-color-slate-950); */
+
+    /* --color-on-background: var(--primitive-color-slate-100); */
+
+    /* --color-surface: var(--primitive-color-slate-900); */
+
+    /* --color-on-surface: var(--primitive-color-slate-50); */
+
+    /* --color-on-surface-variant: var(--primitive-color-slate-400); */
+
+    /* --color-surface-variant: var(--primitive-color-slate-800); */
+
+    /* --color-primary: var(--primitive-color-blue-400); */
+
+    /* --color-primary-hover: var(--primitive-color-blue-300); */
+
+    /* --color-on-primary: var(--primitive-color-slate-950); */
+
+    /* --- NEW PREMIUM PALETTE --- */
+    --color-background: var(--primitive-color-slate-950);
+    --color-on-background: var(--primitive-color-slate-50);
+    --color-surface: var(--primitive-color-slate-900);
+    --color-on-surface: var(--primitive-color-slate-50);
+    --color-on-surface-variant: var(--primitive-color-slate-400);
+    --color-surface-variant: var(--primitive-color-slate-800);
+
+    /* Hierarchy Containers */
+    --color-surface-container-low: var(--primitive-color-slate-900);
+    --color-surface-container: var(--primitive-color-slate-800);
+    --color-surface-container-high: var(--primitive-color-slate-700);
+    --color-surface-container-highest: var(--primitive-color-slate-600);
+
+    /* Brand Overrides */
+    --color-primary: var(--primitive-color-blue-300);
+    --color-primary-hover: var(--primitive-color-blue-200);
+    --color-on-primary: var(--primitive-color-blue-950);
+    --color-primary-container: var(--primitive-color-blue-900);
+    --color-on-primary-container: var(--primitive-color-blue-100);
+    --color-secondary: var(--primitive-color-indigo-300);
+    --color-secondary-hover: var(--primitive-color-indigo-200);
+    --color-on-secondary: var(--primitive-color-indigo-950);
+    --color-secondary-container: var(--primitive-color-indigo-900);
+    --color-on-secondary-container: var(--primitive-color-indigo-100);
+
+    /* Structural */
+    --color-outline: var(--primitive-color-slate-600);
+    --color-outline-variant: var(--primitive-color-slate-700);
+  }
+}
+
+[data-theme="dark"],
+.ax-theme-dark {
+  /* --- NEW PREMIUM PALETTE --- */
+  --color-background: var(--primitive-color-slate-950);
+  --color-on-background: var(--primitive-color-slate-50);
+  --color-surface: var(--primitive-color-slate-900);
+  --color-on-surface: var(--primitive-color-slate-50);
+  --color-on-surface-variant: var(--primitive-color-slate-400);
+  --color-surface-variant: var(--primitive-color-slate-800);
+
+  /* Hierarchy Containers */
+  --color-surface-container-low: var(--primitive-color-slate-900);
+  --color-surface-container: var(--primitive-color-slate-800);
+  --color-surface-container-high: var(--primitive-color-slate-700);
+  --color-surface-container-highest: var(--primitive-color-slate-600);
+
+  /* Brand Overrides */
+  --color-primary: var(--primitive-color-blue-300);
+  --color-primary-hover: var(--primitive-color-blue-200);
+  --color-on-primary: var(--primitive-color-blue-950);
+  --color-primary-container: var(--primitive-color-blue-900);
+  --color-on-primary-container: var(--primitive-color-blue-100);
+  --color-secondary: var(--primitive-color-indigo-300);
+  --color-secondary-hover: var(--primitive-color-indigo-200);
+  --color-on-secondary: var(--primitive-color-indigo-950);
+  --color-secondary-container: var(--primitive-color-indigo-900);
+  --color-on-secondary-container: var(--primitive-color-indigo-100);
+
+  /* Structural */
+  --color-outline: var(--primitive-color-slate-600);
+  --color-outline-variant: var(--primitive-color-slate-700);
+
+  /* Interaction States */
+  --color-interaction-surface: var(--primitive-color-white);
+}

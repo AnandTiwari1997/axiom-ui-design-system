@@ -1,0 +1,12 @@
+/* =========================
+   COMPONENT: Icon Layout
+   ROLE: Global layout constraints and alignment rules.
+   -------------------------
+   Rule: Purely Structural. No colors.
+   ========================= */
+
+.ax-icon {
+  /* Ensure the icon doesn't collapse in flex/grid contexts */
+  min-width: var(--ax-icon-size);
+  min-height: var(--ax-icon-size);
+}

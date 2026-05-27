@@ -1,0 +1,19 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: Index (Entry Point)
+   -------------------------
+   Rule 280: Strict Import Cascade.
+   1. Tokens (Abstraction)
+   2. Base (Resets/Foundations)
+   3. Layout (Structure)
+   4. Variants (Modifiers)
+   5. Interactions (Hover/Focus)
+   6. States (Dynamic)
+   ========================= */
+
+@import url("./select.tokens.css");
+@import url("./select.base.css");
+@import url("./select.layout.css");
+@import url("./select.variants.css");
+@import url("./select.interactions.css");
+@import url("./select.states.css");

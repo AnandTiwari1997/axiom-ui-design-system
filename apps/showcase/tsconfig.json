@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@axiom-ui/css-core": ["../../packages/css-core"],
+      "@axiom-ui/css-core/*": ["../../packages/css-core/dist/*"],
+      "@axiom-ui/react": ["../../packages/react"],
+      "@axiom-ui/icons-react": ["../../packages/icons-react"]
+    }
+  },
+  "include": ["src"]
+}

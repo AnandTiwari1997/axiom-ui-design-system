@@ -1,0 +1,50 @@
+/* ==========================================================================
+   COMPONENT: RadioButton
+   ROLE: Logical State Configurations (Checked, Error, Disabled)
+   Prefix: .ax-radio
+   --------------------------------------------------------------------------
+   Rule: Use .base.modifier pattern (is-checked, is-error, is-disabled).
+   Rule: Modify ONLY Tier 1 internal properties.
+   ========================================================================== */
+
+/* --- Checked State --- */
+.ax-radio:where(.is-checked),
+.ax-radio:where(:has(.ax-radio__input:checked)) {
+  --ax-private-radio-bg: var(--ax-radio-checked-bg);
+  --ax-private-radio-border-color: var(--ax-radio-accent);
+  --ax-private-radio-dot-color: var(--ax-radio-checked-dot-color);
+  --ax-private-radio-dot-opacity: 1;
+  --ax-private-radio-dot-scale: 1;
+}
+
+/* --- Error State (Visual Indicators & Feedback Motion) --- */
+.ax-radio:where(.is-error) {
+  --ax-private-radio-accent: var(--ax-radio-error-color);
+  --ax-private-radio-border-color: var(--ax-radio-error-color);
+  --ax-private-radio-label-color: var(--ax-radio-error-color);
+  --ax-private-radio-hint-color: var(--color-error-muted);
+
+  animation: ax-radio-shake var(--duration-fast) var(--ease-in-out);
+}
+
+/* --- State Motion Animations --- */
+@keyframes ax-radio-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-radio:where(.is-error) {
+    animation: none;
+  }
+}

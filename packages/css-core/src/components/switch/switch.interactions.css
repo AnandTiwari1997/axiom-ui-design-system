@@ -1,0 +1,24 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Interactions & Tactile Kinetic Physics
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties for updates.
+   ========================================================================== */
+
+/* Hover State (Unchecked) */
+@media (hover: hover) {
+  .ax-switch:where(:not(.is-disabled)):hover:not(:has(.ax-switch__input:checked)) {
+    --ax-private-switch-bg: var(--color-surface-container-highest);
+  }
+
+  /* Hover State (Checked) */
+  .ax-switch:where(:not(.is-disabled)):hover:has(.ax-switch__input:checked) {
+    filter: brightness(0.95);
+  }
+}
+
+/* Keyboard Focus: Concentric Dual-Layered Ring on Track Capsule */
+.ax-switch:where(:not(.is-disabled)):has(.ax-switch__input:focus-visible) {
+  --ax-private-switch-shadow: 0 0 0 var(--border-thick) var(--color-white), 0 0 0 var(--space-1) var(--ax-switch-accent);
+}

@@ -1,0 +1,7 @@
+/* v3 entrypoint: avatar */
+@import url("./avatar.tokens.css");
+@import url("./avatar.base.css");
+@import url("./avatar.layout.css");
+@import url("./avatar.variants.css");
+@import url("./avatar.interactions.css");
+@import url("./avatar.states.css");

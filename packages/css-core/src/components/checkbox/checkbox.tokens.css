@@ -1,0 +1,97 @@
+/* ==========================================================================
+   COMPONENT: Checkbox
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-checkbox
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-checkbox-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-checkbox-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+.ax-checkbox {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography */
+  --ax-private-checkbox-font-family: var(--font-family-base);
+  --ax-private-checkbox-font-size: var(--font-size-body-md);
+  --ax-private-checkbox-hint-font-size: var(--font-size-label-md);
+  --ax-private-checkbox-font-weight: var(--font-weight-medium);
+
+  /* Colors */
+  --ax-private-checkbox-accent: var(--color-primary);
+  --ax-private-checkbox-border-color: var(--color-outline);
+  --ax-private-checkbox-bg: transparent;
+  --ax-private-checkbox-label-color: var(--color-on-surface);
+  --ax-private-checkbox-icon-color: var(--color-white);
+  --ax-private-checkbox-hint-color: var(--color-on-surface-variant);
+
+  /* Visual Effects */
+  --ax-private-checkbox-shadow: 0 0 0 0 transparent;
+  --ax-private-checkbox-icon-opacity: 0;
+  --ax-private-checkbox-opacity: var(--opacity-opaque);
+
+  /* Dimensions */
+  --ax-private-checkbox-size: var(--comp-icon-size-md);
+  --ax-private-checkbox-icon-size: var(--comp-icon-size-md);
+
+  /* Spacing & Layout */
+  --ax-private-checkbox-gap: var(--space-3);
+  --ax-private-checkbox-content-gap: var(--space-1);
+  --ax-private-checkbox-hint-margin-top: calc(var(--space-1) * -1);
+
+  /* Shape & Borders */
+  --ax-private-checkbox-radius: var(--comp-radius);
+  --ax-private-checkbox-border-width: var(--comp-border-width);
+
+  /* Motion */
+  --ax-private-checkbox-transition-duration: var(--duration-fast);
+  --ax-private-checkbox-transition-timing: var(--ease-in-out);
+
+  /* State Configuration */
+  --ax-private-checkbox-checked-bg: var(--ax-checkbox-accent);
+  --ax-private-checkbox-checked-icon-color: var(--color-white);
+  --ax-private-checkbox-error-color: var(--color-error);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-checkbox-font-family: var(--checkbox-font-family, var(--ax-private-checkbox-font-family));
+  --ax-checkbox-font-size: var(--checkbox-font-size, var(--ax-private-checkbox-font-size));
+  --ax-checkbox-hint-font-size: var(--checkbox-hint-font-size, var(--ax-private-checkbox-hint-font-size));
+  --ax-checkbox-font-weight: var(--checkbox-font-weight, var(--ax-private-checkbox-font-weight));
+
+  /* Colors */
+  --ax-checkbox-accent: var(--checkbox-accent, var(--ax-private-checkbox-accent));
+  --ax-checkbox-border-color: var(--checkbox-border-color, var(--ax-private-checkbox-border-color));
+  --ax-checkbox-bg: var(--checkbox-bg, var(--ax-private-checkbox-bg));
+  --ax-checkbox-label-color: var(--checkbox-label-color, var(--ax-private-checkbox-label-color));
+  --ax-checkbox-icon-color: var(--checkbox-icon-color, var(--ax-private-checkbox-icon-color));
+  --ax-checkbox-hint-color: var(--checkbox-hint-color, var(--ax-private-checkbox-hint-color));
+
+  /* Visual Effects */
+  --ax-checkbox-shadow: var(--checkbox-shadow, var(--ax-private-checkbox-shadow));
+  --ax-checkbox-icon-opacity: var(--checkbox-icon-opacity, var(--ax-private-checkbox-icon-opacity));
+  --ax-checkbox-opacity: var(--checkbox-opacity, var(--ax-private-checkbox-opacity));
+
+  /* Dimensions */
+  --ax-checkbox-size: var(--checkbox-size, var(--ax-private-checkbox-size));
+  --ax-checkbox-icon-size: var(--checkbox-icon-size, var(--ax-private-checkbox-icon-size));
+
+  /* Spacing & Layout */
+  --ax-checkbox-gap: var(--checkbox-gap, var(--ax-private-checkbox-gap));
+  --ax-checkbox-content-gap: var(--checkbox-content-gap, var(--ax-private-checkbox-content-gap));
+  --ax-checkbox-hint-margin-top: var(--checkbox-hint-margin-top, var(--ax-private-checkbox-hint-margin-top));
+
+  /* Shape & Borders */
+  --ax-checkbox-radius: var(--checkbox-radius, var(--ax-private-checkbox-radius));
+  --ax-checkbox-border-width: var(--checkbox-border-width, var(--ax-private-checkbox-border-width));
+
+  /* Motion */
+  --ax-checkbox-transition-duration: var(--checkbox-transition-duration, var(--ax-private-checkbox-transition-duration));
+  --ax-checkbox-transition-timing: var(--checkbox-transition-timing, var(--ax-private-checkbox-transition-timing));
+
+  /* State Configuration Overrides */
+  --ax-checkbox-checked-bg: var(--checkbox-checked-bg, var(--ax-private-checkbox-checked-bg));
+  --ax-checkbox-checked-icon-color: var(--checkbox-checked-icon-color, var(--ax-private-checkbox-checked-icon-color));
+  --ax-checkbox-error-color: var(--checkbox-error-color, var(--ax-private-checkbox-error-color));
+}

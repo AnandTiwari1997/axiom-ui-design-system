@@ -1,0 +1,77 @@
+/* ==========================================================================
+   COMPONENT: Switch
+   ROLE: Structural DNA & Core Resets
+   Prefix: .ax-switch
+   --------------------------------------------------------------------------
+   Rule: Use 100% flat selectors. No nesting.
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   ANATOMY:
+   .ax-switch                   → Root container (label wrapper)
+     .ax-switch__input          → Native checkbox input (hidden)
+     .ax-switch__container      → Coordinating container for slider track & thumb
+       .ax-switch__track        → Pill-shaped background slider track
+       .ax-switch__thumb        → Sliding circular toggle thumb
+     .ax-switch__content        → Descriptive flex typography container
+       .ax-switch__label        → Descriptive text label
+       .ax-switch__hint         → Auxiliary context/helper subtext
+       .ax-switch__error        → Form validation error label
+───────────────────────────────────────────── */
+
+.ax-switch {
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--ax-switch-font-family);
+  transition: all var(--ax-switch-transition-duration) var(--ax-switch-transition-timing);
+  opacity: var(--ax-switch-opacity);
+}
+
+.ax-switch__input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ax-switch__container {
+  width: var(--ax-switch-width);
+  height: var(--ax-switch-height);
+  flex-shrink: 0;
+}
+
+.ax-switch__track {
+  background-color: var(--ax-switch-bg);
+  border: var(--ax-switch-border-width) solid var(--ax-switch-border-color);
+  border-radius: var(--ax-switch-radius);
+  transition: all var(--ax-switch-transition-duration) var(--ax-switch-transition-timing);
+  box-shadow: var(--ax-switch-shadow);
+}
+
+.ax-switch__thumb {
+  width: var(--ax-switch-thumb-size);
+  height: var(--ax-switch-thumb-size);
+  background-color: var(--ax-switch-thumb-bg);
+  border-radius: var(--ax-switch-radius);
+  transform: translateY(-50%) translateX(var(--ax-switch-translate)) scale(var(--ax-switch-thumb-scale));
+  transition: all var(--ax-switch-transition-duration) var(--ax-switch-transition-timing-thumb);
+  box-shadow: var(--ax-switch-thumb-shadow);
+}
+
+.ax-switch__label {
+  font-size: var(--ax-switch-font-size);
+  font-weight: var(--ax-switch-font-weight);
+  color: var(--ax-switch-label-color);
+  line-height: var(--leading-body-md, 1.5);
+}
+
+.ax-switch__hint {
+  font-size: var(--ax-switch-hint-font-size);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--ax-switch-hint-color);
+  margin-top: var(--ax-switch-hint-margin-top);
+}
+
+.ax-switch__error {
+  margin-top: var(--ax-switch-hint-margin-top);
+}

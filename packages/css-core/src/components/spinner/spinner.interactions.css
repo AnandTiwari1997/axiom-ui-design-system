@@ -1,0 +1,21 @@
+/* =========================
+   COMPONENT: Spinner
+   ROLE: User Interaction States (Hover, Active, Focus)
+   Prefix: .ax-spinner
+   -------------------------
+   Rule: Interaction Guarding ([:where(:not())])
+   ========================= */
+
+/* --- 1. Hover State (Brightness +5%) --- */
+@media (hover: hover) {
+  .ax-spinner:where(:not(.is-disabled)):hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* --- 3. Focus State --- */
+.ax-spinner:where(:not(.is-disabled)):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}

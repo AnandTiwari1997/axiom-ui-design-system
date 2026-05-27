@@ -1,0 +1,92 @@
+/* ==========================================================================
+   COMPONENT: Progress Bar Variants
+   ROLE: Structural Sizes, Visual Variants, & Accents
+   Prefix: .ax-progress-bar
+   --------------------------------------------------------------------------
+   Rule: Variable-only assignments (LHS Flow). No child element targeting.
+   Rule: Assign ONLY to Tier 1 LHS private variables (--ax-private-progress-bar-*).
+   ========================================================================== */
+
+/* ─────────────────────────────────────────────
+   1. STRUCTURAL SIZES
+   ───────────────────────────────────────────── */
+
+/* Small Size */
+.ax-progress-bar--size-sm {
+  --ax-private-progress-bar-height: var(--border-thick);
+  --ax-private-progress-bar-label-font: var(--font-size-label-md);
+  --ax-private-progress-bar-value-font: var(--font-size-label-sm);
+  --ax-private-progress-bar-helper-font: var(--font-size-label-sm);
+}
+
+/* Medium Size (Default) */
+.ax-progress-bar--size-md {
+  --ax-private-progress-bar-height: var(--space-1);
+  --ax-private-progress-bar-label-font: var(--font-size-body-md);
+  --ax-private-progress-bar-value-font: var(--font-size-label-md);
+  --ax-private-progress-bar-helper-font: var(--font-size-label-md);
+}
+
+/* Large Size */
+.ax-progress-bar--size-lg {
+  --ax-private-progress-bar-height: var(--space-2);
+  --ax-private-progress-bar-label-font: var(--font-size-heading-sm);
+  --ax-private-progress-bar-value-font: var(--font-size-label-lg);
+  --ax-private-progress-bar-helper-font: var(--font-size-label-lg);
+}
+
+/* ─────────────────────────────────────────────
+   2. VISUAL VARIANTS
+   ───────────────────────────────────────────── */
+
+/* Default Solid Track Variant */
+.ax-progress-bar--variant-default {
+  --ax-private-progress-bar-track-bg: var(--color-surface-container-highest);
+  --ax-private-progress-bar-track-border: none;
+}
+
+/* Outline Track Variant (Falls back to default style) */
+.ax-progress-bar--variant-outline {
+  --ax-private-progress-bar-track-bg: var(--color-surface-container-highest);
+  --ax-private-progress-bar-track-border: none;
+}
+
+/* Ghost Track Variant (Falls back to default style) */
+.ax-progress-bar--variant-ghost {
+  --ax-private-progress-bar-track-bg: var(--color-surface-container-highest);
+  --ax-private-progress-bar-track-border: none;
+}
+
+/* ─────────────────────────────────────────────
+   3. SEMANTIC ACCENTS
+   ───────────────────────────────────────────── */
+
+.ax-progress-bar--accent-primary {
+  --ax-private-progress-bar-accent-color: var(--color-primary);
+  --ax-private-progress-bar-fill-bg: var(--color-primary);
+}
+
+.ax-progress-bar--accent-secondary {
+  --ax-private-progress-bar-accent-color: var(--color-secondary);
+  --ax-private-progress-bar-fill-bg: var(--color-secondary);
+}
+
+.ax-progress-bar--accent-success {
+  --ax-private-progress-bar-accent-color: var(--color-success);
+  --ax-private-progress-bar-fill-bg: var(--color-success);
+}
+
+.ax-progress-bar--accent-warning {
+  --ax-private-progress-bar-accent-color: var(--color-warning);
+  --ax-private-progress-bar-fill-bg: var(--color-warning);
+}
+
+.ax-progress-bar--accent-danger {
+  --ax-private-progress-bar-accent-color: var(--color-error);
+  --ax-private-progress-bar-fill-bg: var(--color-error);
+}
+
+.ax-progress-bar--accent-info {
+  --ax-private-progress-bar-accent-color: var(--color-info);
+  --ax-private-progress-bar-fill-bg: var(--color-info);
+}

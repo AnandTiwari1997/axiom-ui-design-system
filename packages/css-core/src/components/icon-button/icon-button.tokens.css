@@ -1,0 +1,95 @@
+/* =========================
+   COMPONENT: IconButton Tokens
+   ROLE: Centralizes Tier 1 (Modifiable) and Tier 2 (Read-Only) token definitions for the IconButton.
+   Prefix: --ax-icon-btn-
+   -------------------------
+   Rule: Tiered Shadow Variable Pattern.
+   ========================= */
+
+.ax-icon-btn {
+  /* --- 1. INTERNAL MODIFIABLE TOKENS (Tier 1) --- */
+
+  /* These represent the internal default state.
+     Modified ONLY by variants.css, states.css, or interaction.css */
+
+  /* Accent Defaults */
+  --ax-private-icon-btn-accent: var(--color-primary);
+  --ax-private-icon-btn-on-accent: var(--color-white);
+
+  /* Surface & Border Defaults */
+  --ax-private-icon-btn-bg: var(--ax-private-icon-btn-accent);
+  --ax-private-icon-btn-color: var(--ax-private-icon-btn-on-accent);
+  --ax-private-icon-btn-border-color: var(--color-transparent);
+  --ax-private-icon-btn-radius: var(--comp-radius);
+  --ax-private-icon-btn-border-width: var(--comp-border-width);
+
+  /* Dimension Defaults */
+  --ax-private-icon-btn-size: var(--comp-height-md);
+  --ax-private-icon-btn-touch-target: var(--size-touch-target, 44px);
+
+  /* Iconography Defaults */
+  --ax-private-icon-btn-stroke: 2.5;
+
+  /* Specific visual weight for this component */
+  --ax-private-icon-btn-scale: 1;
+
+  /* Interaction Mixing Factors (Internal) */
+  --ax-private-icon-btn-hover-mix: var(--color-white);
+  --ax-private-icon-btn-hover-amount: 10%;
+  --ax-private-icon-btn-active-mix: var(--color-black);
+  --ax-private-icon-btn-active-amount: 10%;
+
+  /* Motion Defaults */
+  --ax-private-icon-btn-transition-duration: var(--duration-fast);
+  --ax-private-icon-btn-transition-easing: var(--ease-in-out);
+
+  /* State Defaults */
+  --ax-private-icon-btn-disabled-opacity: var(--opacity-disabled);
+  --ax-private-icon-btn-loading-opacity: var(--opacity-muted);
+  --ax-private-icon-btn-z-index: var(--z-flat);
+
+  /* --- 2. INTERNAL READ-ONLY TOKENS (Tier 2) --- */
+
+  /* Consumed by style files. Wired to Shadow Overrides. */
+
+  /* Accent */
+  --ax-icon-btn-accent: var(--ax-private-icon-btn-accent);
+  --ax-icon-btn-on-accent: var(--ax-private-icon-btn-on-accent);
+
+  /* Surface & Border */
+  --ax-icon-btn-bg: var(--icon-btn-bg, var(--ax-private-icon-btn-bg));
+  --ax-icon-btn-color: var(--icon-btn-color, var(--ax-private-icon-btn-color));
+  --ax-icon-btn-border-color: var(--icon-btn-border-color, var(--ax-private-icon-btn-border-color));
+  --ax-icon-btn-radius: var(--icon-btn-radius, var(--ax-private-icon-btn-radius));
+  --ax-icon-btn-border-width: var(--icon-btn-border-width, var(--ax-private-icon-btn-border-width));
+
+  /* Dimensions */
+  --ax-icon-btn-size: var(--icon-btn-size, var(--ax-private-icon-btn-size));
+  --ax-icon-btn-touch-target: var(--icon-btn-touch-target, var(--ax-private-icon-btn-touch-target));
+
+  /* Iconography */
+  --ax-icon-btn-stroke: var(--icon-btn-stroke, var(--ax-private-icon-btn-stroke));
+  --ax-icon-btn-scale: var(--icon-btn-scale, var(--ax-private-icon-btn-scale));
+
+  /* 
+     REACTIVE INTERACTION LOGIC (Rule 13)
+     Derived from the final read-only background token.
+  */
+  --ax-icon-btn-hover-bg: var(--icon-btn-hover-bg, color-mix(in srgb, var(--ax-icon-btn-bg), var(--ax-private-icon-btn-hover-mix) var(--ax-private-icon-btn-hover-amount)));
+  --ax-icon-btn-active-bg: var(--icon-btn-active-bg, color-mix(in srgb, var(--ax-icon-btn-bg), var(--ax-private-icon-btn-active-mix) var(--ax-private-icon-btn-active-amount)));
+  --ax-icon-btn-hover-shadow: var(--icon-btn-hover-shadow, var(--shadow-l1));
+
+  /* Focus */
+  --ax-icon-btn-focus-outline-color: var(--icon-btn-focus-outline-color, var(--ax-icon-btn-accent));
+  --ax-icon-btn-focus-outline-width: var(--icon-btn-focus-outline-width, var(--border-thick));
+  --ax-icon-btn-focus-outline-offset: var(--icon-btn-focus-outline-offset, var(--space-0-5));
+
+  /* Motion */
+  --ax-icon-btn-transition-duration: var(--icon-btn-transition-duration, var(--ax-private-icon-btn-transition-duration));
+  --ax-icon-btn-transition-easing: var(--icon-btn-transition-easing, var(--ax-private-icon-btn-transition-easing));
+
+  /* Stacking & States */
+  --ax-icon-btn-z-index: var(--icon-btn-z-index, var(--ax-private-icon-btn-z-index));
+  --ax-icon-btn-disabled-opacity: var(--icon-btn-disabled-opacity, var(--ax-private-icon-btn-disabled-opacity));
+  --ax-icon-btn-loading-opacity: var(--icon-btn-loading-opacity, var(--ax-private-icon-btn-loading-opacity));
+}

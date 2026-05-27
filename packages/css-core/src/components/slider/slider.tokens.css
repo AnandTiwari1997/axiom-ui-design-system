@@ -1,0 +1,83 @@
+/* ==========================================================================
+   COMPONENT: Slider
+   ROLE: Tiered Shadow Variable Specifications
+   Prefix: .ax-slider
+   --------------------------------------------------------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   LHS (Tier 1): --ax-private-slider-* (Internal modifiable variables)
+   RHS (Tier 2): --ax-slider-* (Read-only logic gate/shadow overrides)
+   ========================================================================== */
+
+:where(.ax-slider) {
+  /* --- 1. Internal Modifiable Variables (Tier 1 LHS) --- */
+
+  /* Typography */
+  --ax-private-slider-label-font: var(--font-size-body-md);
+  --ax-private-slider-label-weight: var(--font-weight-medium);
+  --ax-private-slider-value-font: var(--font-size-label-md);
+  --ax-private-slider-helper-font: var(--font-size-label-md);
+
+  /* Colors */
+  --ax-private-slider-color-track: var(--color-surface-container-highest);
+  --ax-private-slider-color-fill: var(--color-primary);
+  --ax-private-slider-color-thumb-bg: var(--ax-private-slider-color-fill);
+  --ax-private-slider-color-thumb-border: var(--ax-private-slider-color-fill);
+  --ax-private-slider-color-label: var(--color-on-surface);
+  --ax-private-slider-color-value: var(--color-on-surface-variant);
+  --ax-private-slider-color-hint: var(--color-on-surface-variant);
+  --ax-private-slider-color-error: var(--color-error);
+
+  /* Dimensions */
+  --ax-private-slider-track-height: var(--space-1); /* 4px */
+  --ax-private-slider-thumb-size: var(--space-4); /* 16px */
+  --ax-private-slider-radius: var(--radius-default);
+  --ax-private-slider-gap: var(--space-2);
+  --ax-private-slider-touch-target: var(--size-touch-target, 44px);
+
+  /* Visual Effects */
+  --ax-private-slider-thumb-scale: 1;
+  --ax-private-slider-thumb-shadow: var(--shadow-l1);
+  --ax-private-slider-opacity: var(--opacity-opaque);
+  --ax-private-slider-thumb-focus-shadow: 0 0 0 var(--border-thin) var(--color-surface), 0 0 0 var(--space-1) var(--ax-slider-color-fill);
+
+  /* Motion */
+  --ax-private-slider-transition-duration: var(--duration-fast);
+  --ax-private-slider-transition-timing: var(--ease-in-out);
+  --ax-private-slider-transition-timing-thumb: var(--ease-out-expo);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-slider-label-font: var(--slider-label-font, var(--ax-private-slider-label-font));
+  --ax-slider-label-weight: var(--slider-label-weight, var(--ax-private-slider-label-weight));
+  --ax-slider-value-font: var(--slider-value-font, var(--ax-private-slider-value-font));
+  --ax-slider-helper-font: var(--slider-helper-font, var(--ax-private-slider-helper-font));
+
+  /* Colors */
+  --ax-slider-color-track: var(--slider-color-track, var(--ax-private-slider-color-track));
+  --ax-slider-color-fill: var(--slider-color-fill, var(--ax-private-slider-color-fill));
+  --ax-slider-color-thumb-bg: var(--slider-color-thumb-bg, var(--ax-private-slider-color-thumb-bg));
+  --ax-slider-color-thumb-border: var(--slider-color-thumb-border, var(--ax-private-slider-color-thumb-border));
+  --ax-slider-color-label: var(--slider-color-label, var(--ax-private-slider-color-label));
+  --ax-slider-color-value: var(--slider-color-value, var(--ax-private-slider-color-value));
+  --ax-slider-color-hint: var(--slider-color-hint, var(--ax-private-slider-color-hint));
+  --ax-slider-color-error: var(--slider-color-error, var(--ax-private-slider-color-error));
+
+  /* Dimensions */
+  --ax-slider-track-height: var(--slider-track-height, var(--ax-private-slider-track-height));
+  --ax-slider-thumb-size: var(--slider-thumb-size, var(--ax-private-slider-thumb-size));
+  --ax-slider-radius: var(--slider-radius, var(--ax-private-slider-radius));
+  --ax-slider-gap: var(--slider-gap, var(--ax-private-slider-gap));
+  --ax-slider-touch-target: var(--slider-touch-target, var(--ax-private-slider-touch-target));
+
+  /* Visual Effects */
+  --ax-slider-thumb-scale: var(--slider-thumb-scale, var(--ax-private-slider-thumb-scale));
+  --ax-slider-thumb-shadow: var(--slider-thumb-shadow, var(--ax-private-slider-thumb-shadow));
+  --ax-slider-opacity: var(--slider-opacity, var(--ax-private-slider-opacity));
+  --ax-slider-thumb-focus-shadow: var(--slider-thumb-focus-shadow, var(--ax-private-slider-thumb-focus-shadow));
+
+  /* Motion */
+  --ax-slider-transition-duration: var(--slider-transition-duration, var(--ax-private-slider-transition-duration));
+  --ax-slider-transition-timing: var(--slider-transition-timing, var(--ax-private-slider-transition-timing));
+  --ax-slider-transition-timing-thumb: var(--slider-transition-timing-thumb, var(--ax-private-slider-transition-timing-thumb));
+}

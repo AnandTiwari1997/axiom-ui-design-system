@@ -1,0 +1,92 @@
+/* =========================
+   COMPONENT: IconButton Variants
+   ROLE: Maps visual treatments (Sizes, Variants, Accents) to internal modifiable variables.
+   Prefix: .ax-icon-btn
+   -------------------------
+   Rule: Visual Modifiers. (Strict LHS Tier 1)
+   ========================= */
+
+/* --- Size Variants --- */
+
+/* Synchronized with Universal Semantic Contract */
+
+.ax-icon-btn--size-sm {
+  --ax-private-icon-btn-size: var(--comp-height-sm);
+}
+
+.ax-icon-btn--size-md {
+  --ax-private-icon-btn-size: var(--comp-height-md);
+}
+
+.ax-icon-btn--size-lg {
+  --ax-private-icon-btn-size: var(--comp-height-lg);
+}
+
+/* --- Visual Variants --- */
+.ax-icon-btn--variant-default {
+  --ax-private-icon-btn-bg: var(--ax-icon-btn-accent);
+  --ax-private-icon-btn-color: var(--ax-icon-btn-on-accent);
+  --ax-private-icon-btn-border-color: var(--color-transparent);
+
+  /* Reactive Interaction Logic (Rule 13)
+     Derives from BG by mixing with White. */
+  --ax-private-icon-btn-hover-mix: var(--color-white);
+  --ax-private-icon-btn-hover-amount: var(--comp-interaction-hover-amount);
+}
+
+.ax-icon-btn--variant-outline {
+  --ax-private-icon-btn-bg: var(--color-transparent);
+  --ax-private-icon-btn-color: var(--ax-icon-btn-accent);
+  --ax-private-icon-btn-border-color: var(--ax-icon-btn-accent);
+
+  /* Reactive Interaction Logic (Rule 13)
+     Derives from BG (transparent) by mixing with Accent. */
+  --ax-private-icon-btn-hover-mix: var(--color-interaction-surface);
+  --ax-private-icon-btn-hover-amount: 5%;
+
+  /* Parity with Source of Truth (92% transparent = 8% accent) */
+}
+
+.ax-icon-btn--variant-ghost {
+  --ax-private-icon-btn-bg: var(--color-transparent);
+  --ax-private-icon-btn-color: var(--ax-icon-btn-accent);
+  --ax-private-icon-btn-border-color: var(--color-transparent);
+
+  /* Reactive Interaction Logic (Rule 13)
+     Derives from BG (transparent) by mixing with Accent. */
+  --ax-private-icon-btn-hover-mix: var(--color-interaction-surface);
+  --ax-private-icon-btn-hover-amount: 5%;
+
+  /* Parity with Source of Truth */
+}
+
+/* --- Accent Variants --- */
+.ax-icon-btn--accent-primary {
+  --ax-private-icon-btn-accent: var(--color-primary);
+  --ax-private-icon-btn-on-accent: var(--color-on-primary);
+}
+
+.ax-icon-btn--accent-secondary {
+  --ax-private-icon-btn-accent: var(--color-secondary);
+  --ax-private-icon-btn-on-accent: var(--color-on-secondary);
+}
+
+.ax-icon-btn--accent-success {
+  --ax-private-icon-btn-accent: var(--color-success);
+  --ax-private-icon-btn-on-accent: var(--color-on-success);
+}
+
+.ax-icon-btn--accent-warning {
+  --ax-private-icon-btn-accent: var(--color-warning);
+  --ax-private-icon-btn-on-accent: var(--color-on-warning);
+}
+
+.ax-icon-btn--accent-danger {
+  --ax-private-icon-btn-accent: var(--color-error);
+  --ax-private-icon-btn-on-accent: var(--color-on-error);
+}
+
+.ax-icon-btn--accent-info {
+  --ax-private-icon-btn-accent: var(--color-info);
+  --ax-private-icon-btn-on-accent: var(--color-on-info);
+}

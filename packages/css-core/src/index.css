@@ -1,0 +1,57 @@
+@import url("tailwindcss/base");
+@import url("tailwindcss/components");
+@import url("tailwindcss/utilities");
+
+/* 1. TOKENS: PRIMITIVE (Values) */
+@import url("./tokens/primitive/colors.css");
+@import url("./tokens/primitive/spacing.css");
+@import url("./tokens/primitive/typography.css");
+@import url("./tokens/primitive/elevation.css");
+@import url("./tokens/primitive/motion.css");
+
+/* 2. TOKENS: SEMANTIC (Intent) */
+@import url("./tokens/semantic/colors.css");
+@import url("./tokens/semantic/spacing.css");
+@import url("./tokens/semantic/typography.css");
+@import url("./tokens/semantic/elevation.css");
+@import url("./tokens/semantic/motion.css");
+@import url("./tokens/semantic/components.css");
+
+/* 2.5 TOKENS: THEMES (Context) */
+@import url("./tokens/themes/light.css");
+@import url("./tokens/themes/dark.css");
+@import url("./tokens/themes/brand.css");
+
+/* 2.6 ASSETS: ICONS (AxiomIcons) */
+@import url("./../../icons/src/icons.css");
+
+/* 3. RESET & BASE (Foundations) */
+@import url("./reset/reset.css");
+
+/* 4. LAYOUTS & UTILITIES (Global Helpers) */
+@import url("./layouts/layouts.css");
+@import url("./utilities/typography.css");
+@import url("./utilities/motion.css");
+
+/* 5. COMPONENTS (Legacy Integration) */
+
+/* Reverting to legacy component structure */
+@import url("./components/button/index.css");
+@import url("./components/icon-button/index.css");
+@import url("./components/icon/index.css");
+@import url("./components/input/index.css");
+@import url("./components/select/index.css");
+@import url("./components/spinner/index.css");
+@import url("./components/checkbox/index.css");
+@import url("./components/radio-button/index.css");
+@import url("./components/switch/index.css");
+@import url("./components/slider/index.css");
+@import url("./components/progress-bar/index.css");
+@import url("./components/tooltip/index.css");
+@import url("./components/avatar/index.css");
+@import url('./components/chip/index.css');
+
+/* 6. UTILITIES (Trumps / Highest Priority Cascade Override) */
+@import url("./utilities/utilities.css");
+
+/* @import url('./components_new/interaction/index.css'); */

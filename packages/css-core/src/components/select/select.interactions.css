@@ -1,0 +1,23 @@
+/* =========================
+   COMPONENT: Select
+   ROLE: Interactions
+   Prefix: .ax-select
+   ========================= */
+
+/* --- Hover State (Input Parity) --- */
+@media (hover: hover) {
+  .ax-select:where(:not(.is-disabled, .is-read-only, .is-error)):hover {
+    --ax-private-select-bg: color-mix(in srgb, var(--select-bg, var(--ax-private-select-base-bg)), var(--color-interaction-surface) 5%);
+    --ax-private-select-border-color: var(--color-outline);
+  }
+
+  .ax-select__option:hover {
+    background-color: var(--color-surface-container-high);
+  }
+}
+
+/* --- Focus State --- */
+.ax-select:where(:not(.is-disabled, .is-read-only, .is-error)):focus-within {
+  --ax-private-select-border-color: var(--ax-select-accent);
+  --ax-private-select-shadow: inset 0 0 0 var(--comp-border-width) var(--ax-select-accent);
+}

@@ -1,0 +1,107 @@
+/* =========================
+   COMPONENT: Select
+   MODULE: Tokens
+   -------------------------
+   Rule: Every property MUST follow the Tiered Shadow Variable Pattern.
+   Tier 1: --ax-private-select-* (Internal modifiable state)
+   Tier 2: --ax-select-* (Logic gate, wired to --select-* shadow override)
+   ========================= */
+
+.ax-select {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography (Base) */
+  --ax-private-select-font-family: var(--font-family-base);
+  --ax-private-select-font-weight: var(--font-weight-regular);
+  --ax-private-select-font-size: var(--comp-font-size-md);
+
+  /* Typography (Sizes) */
+
+  /* Typography (Sizes) */
+  --ax-private-select-placeholder-font-size: var(--font-size-label-md);
+  --ax-private-select-value-font-size: var(--comp-font-size-md);
+
+  /* Colors (Typography & UI) */
+  --ax-private-select-accent: var(--color-primary);
+  --ax-private-select-icon-color: var(--color-on-surface-variant);
+  --ax-private-select-value-color: var(--color-on-surface);
+  --ax-private-select-placeholder-color: var(--color-outline);
+
+  /* Interactive Surface */
+  --ax-private-select-base-bg: var(--color-surface);
+  --ax-private-select-bg: var(--ax-private-select-base-bg);
+  --ax-private-select-border-color: var(--color-outline-variant);
+
+  /* Spacing & Layout */
+  --ax-private-select-px: var(--comp-padding-md);
+  --ax-private-select-gap: var(--space-2);
+
+  /* Shape & Borders */
+  --ax-private-select-radius: var(--comp-radius);
+  --ax-private-select-border-width: var(--comp-border-width);
+
+  /* Visual Effects */
+  --ax-private-select-shadow: none;
+  --ax-private-select-opacity: var(--opacity-opaque);
+  --ax-private-select-rotation: 0deg;
+
+  /* Motion */
+  --ax-private-select-transition-duration: var(--duration-fast);
+  --ax-private-select-transition-timing: var(--ease-in-out);
+
+  /* Dimensions */
+  --ax-private-select-height: var(--comp-height-md);
+  --ax-private-select-icon-size: var(--comp-icon-size-md);
+
+  /* Menu Specifics */
+  --ax-private-select-menu-bg: var(--color-surface);
+  --ax-private-select-menu-radius: var(--comp-radius);
+  --ax-private-select-menu-shadow: var(--shadow-l3);
+  --ax-private-select-menu-z-index: var(--z-popover);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography */
+  --ax-select-font-family: var(--select-font-family, var(--ax-private-select-font-family));
+  --ax-select-font-weight: var(--select-font-weight, var(--ax-private-select-font-weight));
+  --ax-select-font-size: var(--select-font-size, var(--ax-private-select-font-size));
+  --ax-select-placeholder-font-size: var(--select-placeholder-font-size, var(--ax-private-select-placeholder-font-size));
+  --ax-select-value-font-size: var(--select-value-font-size, var(--ax-private-select-value-font-size));
+
+  /* Colors */
+  --ax-select-accent: var(--select-accent, var(--ax-private-select-accent));
+  --ax-select-icon-color: var(--select-icon-color, var(--ax-private-select-icon-color));
+  --ax-select-value-color: var(--select-value-color, var(--ax-private-select-value-color));
+  --ax-select-placeholder-color: var(--select-placeholder-color, var(--ax-private-select-placeholder-color));
+
+  /* Surface */
+  --ax-select-bg: var(--select-bg, var(--ax-private-select-bg));
+  --ax-select-border-color: var(--select-border-color, var(--ax-private-select-border-color));
+
+  /* Spacing */
+  --ax-select-px: var(--select-px, var(--ax-private-select-px));
+  --ax-select-gap: var(--select-gap, var(--ax-private-select-gap));
+
+  /* Shape */
+  --ax-select-radius: var(--select-radius, var(--ax-private-select-radius));
+  --ax-select-border-width: var(--select-border-width, var(--ax-private-select-border-width));
+
+  /* Visuals */
+  --ax-select-shadow: var(--select-shadow, var(--ax-private-select-shadow));
+  --ax-select-opacity: var(--select-opacity, var(--ax-private-select-opacity));
+  --ax-select-rotation: var(--select-rotation, var(--ax-private-select-rotation));
+
+  /* Motion */
+  --ax-select-transition-duration: var(--select-transition-duration, var(--ax-private-select-transition-duration));
+  --ax-select-transition-timing: var(--select-transition-timing, var(--ax-private-select-transition-timing));
+
+  /* Dimensions */
+  --ax-select-height: var(--select-height, var(--ax-private-select-height));
+  --ax-select-icon-size: var(--select-icon-size, var(--ax-private-select-icon-size));
+
+  /* Menu */
+  --ax-select-menu-bg: var(--select-menu-bg, var(--ax-private-select-menu-bg));
+  --ax-select-menu-radius: var(--select-menu-radius, var(--ax-private-select-menu-radius));
+  --ax-select-menu-shadow: var(--select-menu-shadow, var(--ax-private-select-menu-shadow));
+  --ax-select-menu-z-index: var(--select-menu-z-index, var(--ax-private-select-menu-z-index));
+}

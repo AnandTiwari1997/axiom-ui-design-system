@@ -1,0 +1,20 @@
+/* =========================
+   COMPONENT: Tooltip
+   MODULE: Index (Entry Point)
+   -------------------------
+   Rule 280: Strict Import Cascade.
+   1. Tokens (Abstraction)
+   2. Base (Resets/Foundations)
+   3. Layout (Structure)
+   4. Variants (Modifiers)
+   5. Interactions (Hover/Focus)
+   6. States (Dynamic)
+   ========================= */
+
+@import url("./tooltip.tokens.css");
+@import url("./tooltip.base.css");
+@import url("./tooltip.layout.css");
+@import url("./tooltip.variants.css");
+@import url("./tooltip.interactions.css");
+@import url("./tooltip.states.css");
+

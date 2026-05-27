@@ -1,0 +1,14 @@
+/* =========================
+   COMPONENT: interaction Interactions
+   Prefix: .ax-interaction
+   -------------------------
+   Rule: Native Browser States.
+   ========================= */
+
+:where(.ax-interaction:hover) {
+  filter: brightness(1.05);
+}
+
+:where(.ax-interaction:active) {
+  filter: brightness(0.95);
+}

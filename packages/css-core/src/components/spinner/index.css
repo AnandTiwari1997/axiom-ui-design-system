@@ -1,0 +1,14 @@
+/* =========================
+   COMPONENT: Spinner
+   ROLE: Composition Entrypoint
+   Prefix: .ax-spinner
+   -------------------------
+   Rule: Rule 280 (Strict Cascade Order)
+   ========================= */
+
+@import url("spinner.tokens.css");
+@import url("spinner.base.css");
+@import url("spinner.layout.css");
+@import url("spinner.variants.css");
+@import url("spinner.interactions.css");
+@import url("spinner.states.css");

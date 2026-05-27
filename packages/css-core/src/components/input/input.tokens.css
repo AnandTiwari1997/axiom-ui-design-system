@@ -1,0 +1,106 @@
+/* =========================
+   COMPONENT: Input Tokens
+   ROLE: Local Component Abstractions & Shadow Contract.
+   Prefix: --ax-input
+   -------------------------
+   Rule: Tier 1 (Modifiable) -> Tier 2 (Logic Gates)
+   ========================= */
+
+.ax-input {
+  /* --- 1. Internal Modifiable Variables (Tier 1) --- */
+
+  /* Typography (Base) */
+  --ax-private-input-font-family: var(--font-family-base);
+  --ax-private-input-font-weight: var(--font-weight-regular);
+  --ax-private-input-font-size: var(--comp-font-size-md);
+
+  /* Typography (Sizes) */
+
+  /* Typography (Sizes) */
+  --ax-private-input-placeholder-font-size: var(--font-size-label-md);
+  --ax-private-input-field-font-size: var(--comp-font-size-md);
+
+  /* Colors (Typography) */
+  --ax-private-input-accent: var(--color-primary);
+  --ax-private-input-icon-color: var(--color-on-surface-variant);
+  --ax-private-input-field-color: var(--color-on-surface);
+  --ax-private-input-placeholder-color: var(--color-outline);
+
+  /* Colors (Interactive) */
+  --ax-private-input-base-bg-default: var(--color-surface);
+  --ax-private-input-base-bg: var(--ax-private-input-base-bg-default);
+  --ax-private-input-border-color-default: var(--color-outline-variant);
+  --ax-private-input-bg: var(--ax-private-input-base-bg);
+  --ax-private-input-border-color: var(--ax-private-input-border-color-default);
+
+  /* Spacing & Layout */
+  --ax-private-input-icon-gap-leading: var(--space-2);
+  --ax-private-input-icon-gap-trailing: var(--space-2);
+  --ax-private-input-px: var(--comp-padding-md);
+
+  /* Shape & Borders */
+  --ax-private-input-radius: var(--comp-radius);
+  --ax-private-input-border-width: var(--comp-border-width);
+
+  /* Shadows */
+  --ax-private-input-shadow: 0 0 0 0 transparent;
+  --ax-private-input-opacity: var(--opacity-opaque);
+
+  /* Transitions & Animation */
+  --ax-private-input-transition-duration: var(--duration-fast);
+  --ax-private-input-transition-timing: var(--ease-in-out);
+
+  /* Responsive & Utility */
+  --ax-private-input-icon-size: var(--comp-icon-size-md);
+  --ax-private-input-height: var(--comp-height-md);
+  --ax-private-input-max-width: none;
+  --ax-private-input-min-height: auto;
+  --ax-private-input-field-icon-gap: var(--space-1);
+
+  /* --- 2. Final Logic Gates (Tier 2 RHS) --- */
+
+  /* Typography (Base) */
+  --ax-input-font-family: var(--input-font-family, var(--ax-private-input-font-family));
+  --ax-input-font-weight: var(--input-font-weight, var(--ax-private-input-font-weight));
+  --ax-input-font-size: var(--input-font-size, var(--ax-private-input-font-size));
+
+  /* Typography (Sizes) */
+
+  /* Typography (Sizes) */
+  --ax-input-placeholder-font-size: var(--input-placeholder-font-size, var(--ax-private-input-placeholder-font-size));
+  --ax-input-field-font-size: var(--input-field-font-size, var(--ax-private-input-field-font-size));
+
+  /* Colors (Typography) */
+  --ax-input-accent: var(--input-accent, var(--ax-private-input-accent));
+  --ax-input-icon-color: var(--input-icon-color, var(--ax-private-input-icon-color));
+  --ax-input-field-color: var(--input-field-color, var(--ax-private-input-field-color));
+  --ax-input-placeholder-color: var(--input-placeholder-color, var(--ax-private-input-placeholder-color));
+
+  /* Colors (Interactive) */
+  --ax-input-bg: var(--input-bg, var(--ax-private-input-bg));
+  --ax-input-border-color: var(--input-border-color, var(--ax-private-input-border-color));
+
+  /* Spacing & Layout */
+  --ax-input-icon-gap-leading: var(--input-icon-gap-leading, var(--ax-private-input-icon-gap-leading));
+  --ax-input-icon-gap-trailing: var(--input-icon-gap-trailing, var(--ax-private-input-icon-gap-trailing));
+  --ax-input-px: var(--input-px, var(--ax-private-input-px));
+
+  /* Shape & Borders */
+  --ax-input-radius: var(--input-radius, var(--ax-private-input-radius));
+  --ax-input-border-width: var(--input-border-width, var(--ax-private-input-border-width));
+
+  /* Shadows */
+  --ax-input-shadow: var(--input-shadow, var(--ax-private-input-shadow));
+  --ax-input-opacity: var(--input-opacity, var(--ax-private-input-opacity));
+
+  /* Transitions & Animation */
+  --ax-input-transition-duration: var(--input-transition-duration, var(--ax-private-input-transition-duration));
+  --ax-input-transition-timing: var(--input-transition-timing, var(--ax-private-input-transition-timing));
+
+  /* Responsive & Utility */
+  --ax-input-icon-size: var(--input-icon-size, var(--ax-private-input-icon-size));
+  --ax-input-height: var(--input-height, var(--ax-private-input-height));
+  --ax-input-max-width: var(--input-max-width, var(--ax-private-input-max-width));
+  --ax-input-min-height: var(--input-min-height, var(--ax-private-input-min-height));
+  --ax-input-field-icon-gap: var(--input-field-icon-gap, var(--ax-private-input-field-icon-gap));
+}

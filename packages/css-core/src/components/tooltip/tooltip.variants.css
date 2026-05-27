@@ -1,0 +1,71 @@
+/* ==========================================================================
+   COMPONENT: Tooltip
+   ROLE: Sizing, Accents, and Theme Variants
+   Prefix: .ax-tooltip
+   --------------------------------------------------------------------------
+   Rule: Consume ONLY Tier 2 Read-Only Custom Properties.
+   ========================================================================== */
+
+/* === 1. SIZES === */
+
+.ax-tooltip--size-sm {
+  --ax-private-tooltip-padding-x: var(--space-2, 8px);
+  --ax-private-tooltip-padding-y: var(--space-1, 4px);
+  --ax-private-tooltip-font-size: var(--font-size-micro-data, 10px);
+  --ax-private-tooltip-arrow-size: 6px;
+}
+
+.ax-tooltip--size-md {
+  --ax-private-tooltip-padding-x: var(--space-3, 12px);
+  --ax-private-tooltip-padding-y: var(--space-2, 8px);
+  --ax-private-tooltip-font-size: var(--font-size-label-md, 12px);
+  --ax-private-tooltip-arrow-size: 8px;
+}
+
+.ax-tooltip--size-lg {
+  --ax-private-tooltip-padding-x: var(--space-4, 16px);
+  --ax-private-tooltip-padding-y: var(--space-3, 12px);
+  --ax-private-tooltip-font-size: var(--font-size-body-md, 14px);
+  --ax-private-tooltip-arrow-size: 10px;
+}
+
+/* === 2. ACCENTS === */
+
+.ax-tooltip--accent-primary {
+  --ax-private-tooltip-accent: var(--color-primary);
+  --ax-private-tooltip-accent-color: var(--color-on-primary);
+}
+
+.ax-tooltip--accent-secondary {
+  --ax-private-tooltip-accent: var(--color-secondary);
+  --ax-private-tooltip-accent-color: var(--color-on-secondary);
+}
+
+.ax-tooltip--accent-success {
+  --ax-private-tooltip-accent: var(--color-success);
+  --ax-private-tooltip-accent-color: var(--color-on-success);
+}
+
+.ax-tooltip--accent-warning {
+  --ax-private-tooltip-accent: var(--color-warning);
+  --ax-private-tooltip-accent-color: var(--color-on-warning);
+}
+
+/* Danger / Error semantic support */
+.ax-tooltip--accent-danger {
+  --ax-private-tooltip-accent: var(--color-error);
+  --ax-private-tooltip-accent-color: var(--color-on-error);
+}
+
+.ax-tooltip--accent-info {
+  --ax-private-tooltip-accent: var(--color-info);
+  --ax-private-tooltip-accent-color: var(--color-on-info);
+}
+
+/* === 3. VISUAL VARIANTS === */
+
+.ax-tooltip--variant-outline {
+  --ax-private-tooltip-bg: var(--color-surface, #fff);
+  --ax-private-tooltip-color: var(--ax-tooltip-accent);
+  --ax-private-tooltip-border-color: var(--ax-tooltip-accent);
+}

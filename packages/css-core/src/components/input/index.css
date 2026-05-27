@@ -1,0 +1,14 @@
+/* =========================
+   COMPONENT: Input Index
+   ROLE: Module Orchestration.
+   Prefix: .ax-input
+   -------------------------
+   Rule: Strict Cascade Order (Rule 280).
+   ========================= */
+
+@import url("./input.tokens.css");
+@import url("./input.base.css");
+@import url("./input.layout.css");
+@import url("./input.variants.css");
+@import url("./input.interactions.css");
+@import url("./input.states.css");
